@@ -1,0 +1,108 @@
+---
+// Figma: Footer + email-copied-frame. Build note: docs/build-notes/footer-email.md.
+// Email is last; a click copies the address (never mailto), shows "Copied!" for 4s, then reverts.
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+const year = new Date().getFullYear();
+---
+<footer class="footer" id="contact">
+  <ul class="links type-nav">
+    <li><a href={site.links.resume}>Résumé</a></li>
+    <li><a href={site.links.linkedin} rel="me">LinkedIn</a></li>
+    <li><a href={site.links.github} rel="me">GitHub</a></li>
+    <li class="email">
+      <button type="button" class="copy-email" data-copy-email={site.email} data-state="idle"
+        aria-label={`Copy email address ${site.email}`}>
+        <span class="copy-email__idle">Email <span class="copy-email__address" data-address>{site.email}</span></span>
+        <span class="copy-email__done" aria-hidden="true"><Icon name="circle-check" size={20} /> Copied!</span>
+      </button>
+      <span class="sr-only" aria-live="polite" data-copy-email-status></span>
+    </li>
+  </ul>
+  <div class="small-print type-small">
+    <p>© {year} {site.name}</p>
+    <p>Designed and built by me</p>
+  </div>
+</footer>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-copy-email]');
+  const live = document.querySelector<HTMLElement>('[data-copy-email-status]');
+  let timer: number | undefined;
+  btn?.addEventListener('click', async () => {
+    const address = btn.dataset.copyEmail!;
+    try {
+      if (!navigator.clipboard) throw new Error('no clipboard');
+      await navigator.clipboard.writeText(address);
+      btn.dataset.state = 'copied';
+      if (live) live.textContent = 'Email address copied';
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        btn.dataset.state = 'idle';
+        if (live) live.textContent = '';
+      }, 4000);
+    } catch {
+      // Fallback: show and select the address so it can be copied by hand. Never fail silently.
+      btn.dataset.state = 'manual';
+      const node = btn.querySelector('[data-address]');
+      if (node) {
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        const sel = getSelection();
+        sel?.removeAllRanges();
+        sel?.addRange(range);
+      }
+      const mac = /Mac|iPhone|iPad/.test(navigator.userAgent);
+      if (live) live.textContent = mac ? 'Press Command C to copy' : 'Press Control C to copy';
+    }
+  });
+</script>
+
+<style>
+  .footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-xl);
+    max-width: 1440px; /* Figma frame width; content is 1344 at the 48px gutter */
+    margin-inline: auto;
+    padding: var(--space-96) var(--layout-gutter) var(--space-40);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--gap-md) var(--gap-xl);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .links a, .copy-email { color: var(--color-text-primary); text-decoration: none; }
+  .links a:hover, .copy-email:hover { color: var(--color-text-accent); }
+  .copy-email {
+    display: inline-grid;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+  }
+  /* Both states share one grid cell so the swap never shifts the row. */
+  .copy-email > span { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 6px; transition: opacity 200ms ease-out; }
+  :global(.js) .copy-email__address { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .copy-email__done { opacity: 0; color: var(--color-text-primary); }
+  .copy-email[data-state='copied'] .copy-email__idle { opacity: 0; }
+  .copy-email[data-state='copied'] .copy-email__done { opacity: 1; }
+  /* Clipboard failed: reveal the address so it can be selected and copied by hand. */
+  :global(.js) .copy-email[data-state='manual'] .copy-email__address { position: static; width: auto; height: auto; clip-path: none; user-select: all; }
+  .small-print {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--gap-sm) var(--gap-lg);
+    padding-top: var(--space-24);
+    border-top: 1px solid var(--color-border-default);
+    color: var(--color-text-tertiary);
+  }
+  .small-print p { margin: 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>

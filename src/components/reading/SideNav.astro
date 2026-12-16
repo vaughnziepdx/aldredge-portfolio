@@ -1,0 +1,34 @@
+---
+// Figma: Side nav (scroll-spy). Shown at ≥1100px, sticky beside the reading column.
+// Active = the section crossing the top third of the viewport: marker grows 12→24px and
+// turns accent, label turns accent. 200ms ease-out. Clicks smooth-scroll (instant if reduced motion).
+interface Props { items: { id: string; label: string }[] }
+const { items } = Astro.props;
+---
+<nav class="sidenav" aria-label="On this page">
+  <a href="/" class="back type-label">← All projects</a>
+  <ol class="items">
+    {items.map((it) => (
+      <li><a href={`#${it.id}`} class="item type-label" data-spy-link={it.id}><span class="marker" aria-hidden="true"></span>{it.label}</a></li>
+    ))}
+  </ol>
+</nav>
+<style>
+  .sidenav { display: flex; flex-direction: column; gap: 26px; }
+  .back { color: var(--color-text-secondary); text-decoration: none; }
+  .back:hover { color: var(--color-text-primary); }
+  .items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+  .item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-block: 6px;
+    color: var(--sidenav-item-default);
+    text-decoration: none;
+    transition: color 200ms ease-out;
+  }
+  .marker { width: 12px; height: 1px; background: var(--sidenav-marker-track); transition: width 200ms ease-out, background-color 200ms ease-out; }
+  .item:hover { color: var(--sidenav-item-hover); }
+  .item[aria-current='true'] { color: var(--sidenav-item-active); }
+  .item[aria-current='true'] .marker { width: 24px; background: var(--sidenav-marker); }
+</style>

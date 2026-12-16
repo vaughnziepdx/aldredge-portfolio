@@ -1,0 +1,14 @@
+---
+// Lucide icons (ISC), same set as the Figma "Icons · Lucide" board.
+// Stroke follows --icon-color / --icon-stroke-width, or currentColor by default.
+interface Props { name: 'arrow-right' | 'arrow-left' | 'circle-check'; size?: number; class?: string }
+const { name, size = 20, class: cls } = Astro.props;
+const paths: Record<Props['name'], string> = {
+  'arrow-right': '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  'arrow-left': '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+  'circle-check': '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+};
+---
+<svg class={cls} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  style="stroke-width: var(--icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round"
+  aria-hidden="true" focusable="false" set:html={paths[name]} />

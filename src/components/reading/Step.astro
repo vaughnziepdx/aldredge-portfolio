@@ -1,0 +1,29 @@
+---
+// Figma: Reading/Step. Numbered item; the number is sticky (top 80px) while its step
+// scrolls and turns accent when active (set by the scroll-spy script on the page).
+interface Props { n: number | string; title: string }
+const { n, title } = Astro.props;
+const label = typeof n === 'number' ? String(n).padStart(2, '0') : n;
+---
+<li class="step" data-step>
+  <span class="num type-h2" aria-hidden="true">{label}</span>
+  <div class="body">
+    <h3 class="title type-h3">{title}</h3>
+    <div class="text type-body"><slot /></div>
+  </div>
+</li>
+<style>
+  .step { display: flex; gap: 20px; align-items: flex-start; list-style: none; }
+  .num {
+    flex: 0 0 56px;
+    position: sticky;
+    top: 80px;
+    color: var(--color-text-subtle);
+    transition: color 200ms ease-out;
+  }
+  .step[data-active] .num { color: var(--color-text-accent); }
+  .body { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+  .title { margin: 0; }
+  .text { color: var(--color-text-secondary); }
+  .text :global(p) { margin: 0; }
+</style>

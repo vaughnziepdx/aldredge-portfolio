@@ -1,0 +1,62 @@
+---
+// Evidence figure for the Cheebo case study, after the range-math draft graphic
+// (case-studies/cheebo-range-math). Before/after bars in neutral ink; the accent
+// stays reserved for active and hover states, per the style guide.
+//  kind="range": a low–high span on a shared axis (one meal's calorie range)
+//  kind="bar":   a filled share of a track (a lab result)
+interface Row { label: string; value: string; from?: number; to: number }
+interface Props { kind: 'range' | 'bar'; max: number; rows: Row[]; axis?: number[]; title: string; question: string }
+const { kind, max, rows, axis, title, question } = Astro.props;
+const pct = (n: number) => `${(n / max) * 100}%`;
+---
+<div class="rb">
+  <p class="rb__title type-h3">{title}</p>
+  <p class="rb__q type-small">{question}</p>
+  <dl class="rb__rows">
+    {rows.map((r, i) => (
+      <div class:list={['rb__row', i === 0 ? 'is-before' : 'is-after']}>
+        <dt class="rb__label type-label-index">{r.label}</dt>
+        <dd class="rb__track">
+          <span class="rb__fill" style={kind === 'range'
+            ? `left:${pct(r.from ?? 0)};width:${pct(r.to - (r.from ?? 0))}`
+            : `left:0;width:${pct(r.to)}`}></span>
+        </dd>
+        <dd class="rb__value">{r.value}</dd>
+      </div>
+    ))}
+  </dl>
+  {axis && (
+    <div class="rb__axis type-label-index" aria-hidden="true">
+      <span></span><span class="rb__ticks">{axis.map((a) => <span style={`left:${pct(a)}`}>{a.toLocaleString('en-US')}</span>)}</span><span></span>
+    </div>
+  )}
+  <p class="rb__verdict type-small"><slot /></p>
+</div>
+<style>
+  .rb {
+    padding: var(--inset-lg);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-lg);
+    background: var(--color-bg-raised);
+  }
+  .rb p { margin: 0; }
+  .rb__q { color: var(--color-text-tertiary); margin-top: 4px !important; margin-bottom: var(--space-16) !important; }
+  .rb__rows { margin: 0; display: flex; flex-direction: column; gap: var(--space-8); }
+  .rb__row, .rb__axis { display: grid; grid-template-columns: 56px minmax(0, 1fr) 104px; align-items: center; gap: var(--space-12); }
+  .rb__label { color: var(--color-text-tertiary); }
+  .rb__track { position: relative; height: 14px; margin: 0; background: var(--color-bg-hover); border-radius: var(--radius-sm); overflow: hidden; }
+  .rb__fill { position: absolute; top: 0; bottom: 0; border-radius: var(--radius-sm); }
+  .is-before .rb__fill { background: var(--color-text-subtle); opacity: .55; }
+  .is-after .rb__fill { background: var(--color-text-primary); }
+  .rb__value { margin: 0; text-align: right; font-weight: 500; font-variant-numeric: tabular-nums; font-size: var(--type-size-small); }
+  .rb__axis { margin-top: 6px; color: var(--color-text-tertiary); font-size: var(--type-size-label); }
+  .rb__ticks { position: relative; height: 1.5em; }
+  .rb__ticks span { position: absolute; top: 0; transform: translateX(-50%); }
+  .rb__ticks span:first-child { transform: none; }
+  .rb__ticks span:last-child { transform: translateX(-100%); }
+  .rb__verdict { margin-top: var(--space-16) !important; color: var(--color-text-secondary); }
+  .rb__verdict :global(b) { font-weight: 600; color: var(--color-text-primary); }
+  @media (max-width: 480px) {
+    .rb__row, .rb__axis { grid-template-columns: 44px minmax(0, 1fr) 88px; gap: var(--space-8); }
+  }
+</style>

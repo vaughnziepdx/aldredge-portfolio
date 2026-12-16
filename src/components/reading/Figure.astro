@@ -1,0 +1,27 @@
+---
+// Figma: Reading/Figure. Spans the 640 reading column. Without an image it renders the
+// placeholder box; the caption says what goes there. Real screens get --shadow-device in CSS.
+interface Props { caption: string; placeholder?: boolean; height?: number }
+const { caption, placeholder = true, height = 360 } = Astro.props;
+---
+<figure class="figure">
+  {placeholder ? (
+    <div class="ph" style={`--h:${height}`} role="img" aria-label={`Image to come: ${caption}`}>
+      <span class="ph__label type-label">Image to come</span>
+    </div>
+  ) : <slot />}
+  <figcaption class="type-small">{caption}</figcaption>
+</figure>
+<style>
+  .figure { display: flex; flex-direction: column; gap: var(--gap-lg); margin: 0; }
+  .ph {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 640 / var(--h);
+    background: var(--color-bg-placeholder);
+    border-radius: var(--radius-md);
+  }
+  .ph__label { color: var(--color-text-tertiary); }
+  figcaption { color: var(--color-text-tertiary); }
+</style>

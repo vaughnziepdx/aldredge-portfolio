@@ -20,6 +20,19 @@ const { title, description = 'Vaughn Aldredge, product designer.' } = Astro.prop
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
+    <script is:inline>
+      // Marks JS as available (footer email hides its address only then).
+      // Preview helper: ?theme=dark or ?theme=light forces a mode; otherwise the OS decides.
+      document.documentElement.classList.add('js');
+      // The choice sticks for the tab (sessionStorage) so it follows you between pages; ?theme=auto clears it.
+      try {
+        const q = new URLSearchParams(location.search).get('theme');
+        if (q === 'auto') sessionStorage.removeItem('theme');
+        else if (q === 'dark' || q === 'light') sessionStorage.setItem('theme', q);
+        const t = sessionStorage.getItem('theme');
+        if (t) document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
   </head>
   <body>
     <slot />

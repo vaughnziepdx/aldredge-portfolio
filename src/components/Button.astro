@@ -1,0 +1,32 @@
+---
+// Figma: Button. Primary = inverse fill, label and arrow spread apart.
+// Hover: fill darkens, lifts 2px, arrow slides 3px. 300ms ease-out-expo. Reduced motion: color only.
+interface Props { href: string; variant?: 'primary' | 'secondary'; arrow?: boolean; class?: string }
+const { href, variant = 'primary', arrow = true, class: cls } = Astro.props;
+---
+<a href={href} class:list={['btn', `btn--${variant}`, 'type-nav', cls]}>
+  <span><slot /></span>
+  {arrow && <span class="btn__arrow" aria-hidden="true">→</span>}
+</a>
+<style>
+  .btn {
+    --ease-out-expo: cubic-bezier(.16, 1, .3, 1);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gap-xl);
+    padding: var(--button-padding-y) var(--button-padding-x);
+    border-radius: var(--button-radius);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 300ms var(--ease-out-expo), transform 300ms var(--ease-out-expo);
+  }
+  .btn--primary { background: var(--button-primary-bg); color: var(--button-primary-text); }
+  .btn--primary:hover { background: var(--button-primary-bg-hover); }
+  .btn--secondary { border: 1px solid var(--button-secondary-border); color: var(--button-secondary-text); }
+  .btn--secondary:hover { background: var(--button-secondary-bg-hover); }
+  .btn__arrow { transition: transform 300ms var(--ease-out-expo); }
+  @media (prefers-reduced-motion: no-preference) {
+    .btn:hover { transform: translateY(-2px); }
+    .btn:hover .btn__arrow { transform: translateX(3px); }
+  }
+</style>

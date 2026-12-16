@@ -1,0 +1,295 @@
+---
+// Cheebo case study, from Figma Templates › "Case study · Cheebo · 1440 · v1" (76:549).
+// Copy: case-studies/cheebo-case-study-draft.md (11 Dec 2026). Editor notes, the research map
+// and the questions are left off the page. Never publish: tester codes, proxy URL, prices,
+// cost-per-log figures, Apple account details, Vaughn's food log (pho breakfast is the one approved meal).
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Tag from '../components/Tag.astro';
+import ProjectRow from '../components/ProjectRow.astro';
+import SideNav from '../components/reading/SideNav.astro';
+import Step from '../components/reading/Step.astro';
+import Figure from '../components/reading/Figure.astro';
+import RangeBars from '../components/reading/RangeBars.astro';
+import { projects } from '../data/site';
+
+const sections = [
+  { id: 'summary', label: 'Summary' },
+  { id: 'context', label: 'Context' },
+  { id: 'problem', label: 'Problem' },
+  { id: 'process', label: 'Process' },
+  { id: 'outcome', label: 'Outcome' },
+  { id: 'reflection', label: 'Reflection' },
+];
+const meta = [
+  ['Role', 'Everything: product strategy, research, UX, visual and motion design, design system, and the build'],
+  ['Team', 'Me, plus AI coding agents I directed and reviewed'],
+  ['Timeline', 'Conversations and desk research before the first commit on 4 October 2026; in testing by December'],
+  ['Platform', 'iOS 26 and up, SwiftUI'],
+  ['Publisher', 'Chickadee Studio, my studio'],
+];
+const next = { ...projects[1], summary: 'The same question at a startup: what makes people believe an estimate.', tags: ['Experiment'] };
+---
+<SiteLayout
+  title="Designing an AI food log people can trust · Cheebo · Vaughn Aldredge"
+  description="I designed and built Cheebo, an iPhone food log you talk to, that shows honest ranges and keeps your data on your phone."
+  current="Projects"
+>
+  <div class="hero" aria-hidden="true"><div class="hero__img"></div></div>
+
+  <div class="layout">
+    <aside class="aside"><SideNav items={sections} /></aside>
+
+    <article class="reading">
+      <header class="title-block" id="summary" data-spy={'summary'}>
+        <p class="eyebrow type-label">Case study · Cheebo · 2026</p>
+        <h1 class="title type-serif-title">Designing an AI food log people can trust</h1>
+        <p class="subtitle type-body-lg">
+          Food trackers make you choose between hunting through a database and trusting an AI’s made-up precision. I designed and built Cheebo, an iPhone food log you talk to, that shows honest ranges and keeps your data on your phone. Solo, from research to a tested app, by directing AI coding agents.
+        </p>
+        <div class="tags"><Tag label="AI product" /><Tag label="iOS app" /><Tag label="Privacy" /></div>
+        <p class="status type-label">Status: in testing with a small group</p>
+      </header>
+
+      <div class="summary-card">
+        <p class="summary-card__eyebrow type-label">In short</p>
+        <p class="type-body-lg">
+          Cheebo is an iPhone food log you talk to. You say what you ate the way you’d tell a friend, an AI estimates the nutrition as an honest range, and the app does the math and keeps everything on your phone. I designed it and built it on my own, directing AI coding agents, from the research through a tested app.
+        </p>
+      </div>
+
+      <dl class="meta-grid">
+        {meta.map(([k, v]) => (
+          <div class="meta-item"><dt class="type-label">{k}</dt><dd class="type-small">{v}</dd></div>
+        ))}
+      </dl>
+
+      <section id="context" data-spy="context" class="section">
+        <h2 class="type-h2">Context</h2>
+        <p>I started Cheebo because I was already doing it by hand. Two or three times a day I’d tell ChatGPT what I ate and ask for the macros, then lose the answer in the chat history. The loop worked; the bookkeeping didn’t.</p>
+        <p>The market splits two ways. Database apps are accurate but make you hunt for entries. Newer chat-first apps are easy to talk to, but reviews of the closest one describe single numbers that swing 20 to 30 percent on complex meals, a subscription around $20 a month, and daily chat limits that arrive without warning. Meanwhile GLP-1 medications have put protein-forward eating in front of millions of people who need a calm way to check they’re eating enough.</p>
+        <p><strong>How it makes money.</strong> The plan is a small one-time price for the version that runs on your own Anthropic or OpenAI key, with a low-priced hosted tier later. A cost experiment showed the hosted tier can be cheap enough to work (see Outcome).</p>
+      </section>
+
+      <section id="problem" data-spy="problem" class="section">
+        <h2 class="type-h2">Problem</h2>
+        <p>People don’t quit food tracking because they stop caring. They quit because it’s tedious, it makes them feel judged, and they don’t trust where their data goes.</p>
+        <p>It started with three conversations. Before building anything, I talked with three people taking GLP-1 medications. Staying on top of protein matters on those drugs, so they wanted help with their macros. But they felt judged for taking them, and didn’t want to manage it by talking to anyone or doing anything in public. That put privacy at the center of the product: tracking something this personal shouldn’t come back to bite you later.</p>
+        <p>The conversations were informal, so I checked whether the wider tracking community felt the same. I read what long-time trackers say about their apps in public forums: r/CICO, r/nutrition, r/QuantifiedSelf, r/privacy and the communities around the major tracking apps. The same four complaints came up across every community:</p>
+        <ol class="steps">
+          <Step n={1} title="Logging is tedious.">People praise quick-add and copying meals forward, and hate exact-match search and logging home-cooked or restaurant meals ingredient by ingredient.</Step>
+          <Step n={2} title="Tracking burns people out.">“Logging fatigue” and worry about an unhealthy relationship with food come up again and again. Many people drop to tracking only protein and fiber, and they like apps that avoid shaming UI such as angry red numbers.</Step>
+          <Step n={3} title="Veteran trackers don’t trust AI numbers.">Photo, voice and chat logging is marketed hard, but experienced users point out that language models invent macro counts.</Step>
+          <Step n={4} title="Food logs are health records without health-record protection.">Users catch free apps making hundreds of ad-tracking requests, resent forced accounts and cloud sync, and abandon local-only apps because they’re too clunky. What they ask for isn’t zero network calls; it’s logs stored on the device, no ad or analytics code, and exports they control.</Step>
+        </ol>
+        <p class="hypothesis"><span>Hypothesis:</span> I believed that if logging felt like telling a friend what you ate, the numbers were honest about their uncertainty, and the data never left the phone, people who had given up on tracking would stick with it.</p>
+        <figure class="quote quote--placeholder">
+          <blockquote class="type-serif-quote">Quote to come: one line from the GLP-1 conversations, gathered fresh and cleared for anonymous use.</blockquote>
+          <figcaption class="type-small">Anonymous, GLP-1 conversation</figcaption>
+        </figure>
+      </section>
+
+      <section id="process" data-spy="process" class="section">
+        <h2 class="type-h2">Process</h2>
+        <p>The hard design problem wasn’t the chat. It was making an AI estimate honest enough that a skeptic would keep using it. I settled the big questions with small experiments before building, and changed course when the evidence said to.</p>
+
+        <h3 class="type-h3">Principles first</h3>
+        <p>Before designing screens, I wrote six principles. They settled arguments later, so each one points to a decision below.</p>
+        <ul class="principles">
+          <li><strong>Honesty is structural, not copy.</strong> Every estimate is a range; privacy is proven by architecture, not by a “we never store” line (1, 6).</li>
+          <li><strong>Demoting is not hiding.</strong> Calories stay visible by default; hiding them is the user’s choice (5).</li>
+          <li><strong>Color carries meaning.</strong> One orange, only for real progress, never at rest; no caution colors for “not enough” (5).</li>
+          <li><strong>Floors over ceilings.</strong> Reward hitting protein and fiber instead of penalizing overages (5).</li>
+          <li><strong>Simplicity is a winnable claim.</strong> Log a meal in one sentence, with no follow-up form (1).</li>
+          <li><strong>Motion matches voice.</strong> No fake processing delays or count-up animations.</li>
+        </ul>
+        <Figure caption="The tagline: “Tell it what you ate. It keeps honest books.”" height={240} />
+
+        <h3 class="type-h3">1. Show a range, not a fake number</h3>
+        <p>A language model will happily say “612 calories” for a bowl of pho. That number looks exact and isn’t, which is exactly what veteran trackers distrust. I designed every estimate as a range, with a follow-up question as the way to narrow it.</p>
+        <p>My first follow-ups asked the wrong thing. When I measured them, over 60% asked what a food was, which narrowed the range by 1 to 5%. Questions about amount narrowed it by 21 to 26%. So I redesigned follow-ups around tappable size answers, asked only when the answer would meaningfully tighten the range, and capped them at three a day so Cheebo never nags.</p>
+        <Figure caption="A logged meal card with its range, next to the same meal after a tapped size answer." />
+
+        <h3 class="type-h3">2. Let the app do the math</h3>
+        <p>The AI estimates each item; the app converts units, adds totals and combines ranges in code. Arithmetic is never left to a language model. This one rule removed a whole class of wrong answers.</p>
+
+        <h3 class="type-h3">3. Measure before building</h3>
+        <p>The obvious answer to “AI invents numbers” is to ground it in a nutrition database. Before building that, I tested grounding in USDA data against my test meals. It made things worse: correct answers fell from 46 of 54 to 36 of 54, and ranges barely narrowed. The real uncertainty was how much you ate, not what the food contains. That moved the design effort from database lookups to portion questions.</p>
+        <figure class="evidence">
+          <RangeBars
+            kind="bar" max={54}
+            title="Grounding in a nutrition database"
+            question="True calories inside the range, out of 54 lab checks. Before: the model’s own estimate. After: items matched to USDA data."
+            rows={[{ label: 'Before', to: 46, value: '46 of 54' }, { label: 'After', to: 36, value: '36 of 54' }]}
+          ><b>Worse, so I didn’t build it.</b> For vague-amount meals, what the food was made up only about 5% of the range. The rest was portion.</RangeBars>
+          <figcaption class="type-small">Lab results, not tester data. A small test set, and some reference values came from USDA itself, so read it as direction.</figcaption>
+        </figure>
+        <p>The same habit settled the model choice. A smaller model was 19 times cheaper but failed my quality bar, so I kept the stronger one.</p>
+
+        <h3 class="type-h3">4. Make ranges honest, not padded</h3>
+        <p>Early ranges were too wide to be useful, because adding every low and every high assumes everything went wrong at once. Combining them statistically took one test meal, a bowl of pho, from 905–2,345 calories to 1,078–2,002. Testers still find ranges wide, and that’s the tension I’m working on now (see Reflection).</p>
+        <figure class="evidence">
+          <RangeBars
+            kind="range" max={2500} axis={[0, 1000, 2000, 2500]}
+            title="One real breakfast"
+            question="Pho with pork meatballs, a shrimp summer roll and peanut sauce, logged by voice. Calories."
+            rows={[{ label: 'Before', from: 905, to: 2345, value: '905–2,345' }, { label: 'After', from: 1078, to: 2002, value: '1,078–2,002' }]}
+          ><b>924 calories of width instead of 1,440</b>, about a third narrower, from the combining rule alone. Across the lab, ranges got about 14% tighter and still held the true value 93% of the time, against 94% before.</RangeBars>
+          <figcaption class="type-small">The breakfast is one of my own logged meals; the 14% and 93% come from 126 lab checks.</figcaption>
+        </figure>
+
+        <h3 class="type-h3">5. Design calm in, not out</h3>
+        <p>The research said tracking burns people out. So there is one orange, and it only marks progress. Empty days aren’t marked as missed. Nothing tells you to eat more. If you only care about protein, you can hide calories entirely.</p>
+        <p>The biggest call was leaving weight tracking out. Most trackers revolve around the scale, and users even praise apps that adjust targets as their weight changes. I chose not to build that. Cheebo asks for your weight once, to calculate your targets, and never again, because the product is about hitting your macros, not watching a number on a scale. I set a high bar for adding it: about 19 of every 20 people saying they’d quit without it. Barcode scanning stayed out for a similar reason: it belongs to the database apps Cheebo is an alternative to, not to a friend you tell what you ate.</p>
+        <p>Targets got the same scrutiny. When a nutritionist reviewing the app said my protein targets looked like competitive-lifting numbers, I reset them to published guidance the same day.</p>
+
+        <h3 class="type-h3">6. Make privacy the product, not the policy page</h3>
+        <p>No account. Your log lives on your phone. In the App Store version you bring your own AI key, so your meals go from your phone to your AI provider and never through me. You can export or delete everything from settings.</p>
+        <p>That design hit a wall: my testers, mostly not technical, couldn’t get through setting up an AI key. So I built tester access and a tap-to-connect link. Testers’ meals pass through a small relay on my key, which keeps none of what they log.</p>
+
+        <h3 class="type-h3">7. Direct the build like a design team</h3>
+        <p>I designed in Figma and built with Claude Code. Each piece of work ran as its own agent session with a written brief, clear boundaries and a report back, and I reviewed and landed every change. By November that grew into a lead agent that plans, builder agents, and an independent reviewer agent that checks the builders’ claims itself. A written decision rulebook let agents work unattended and stop only for calls that needed me.</p>
+        <p>I used Claude as a thinking partner on the product, not only the code. Leaving weight tracking out and measuring the database fix before building it both came out of those conversations. I decided what to pursue, set the bars, and designed how it works.</p>
+        <Figure caption="A simple diagram of the lead, builders and reviewer, with me at the review gate." height={320} />
+        <p>The result is a codebase with more than 3,000 automated tests. When a recurring freeze showed up on my phone, one the simulator never reproduced, I traced it with debugger backtraces to SwiftUI’s own lazy layout and fixed it by restructuring the feed.</p>
+      </section>
+
+      <section id="outcome" data-spy="outcome" class="section">
+        <h2 class="type-h2">Outcome</h2>
+        <p>The honest version is short. Cheebo is in testing with a small group, and there’s no adoption or retention data yet, so this case study doesn’t pretend there is.</p>
+        <ol class="steps">
+          <Step n={1} title="A working app, built solo.">About eight weeks from first commit (4 October 2026) to the first tester build (1 December).</Step>
+          <Step n={2} title="Better questions, not more of them.">Follow-ups redesigned around amount narrow a range several times more than asking what a food is.</Step>
+          <Step n={3} title="A hosted tier that can be cheap.">Prompt caching alone cut the cost of a logged meal by about two thirds.</Step>
+          <Step n={4} title="Proof of a way of working.">Roughly 50 agent sessions in October and November, every change reviewed by me.</Step>
+        </ol>
+      </section>
+
+      <section id="reflection" data-spy="reflection" class="section">
+        <h2 class="type-h2">Reflection</h2>
+        <ol class="steps">
+          <Step n={1} title="Building is the research now.">I used to front-load research because building was the expensive part. It isn’t anymore. Cheebo went from first commit to testers’ hands in less time than my research phases used to take, and when a nutritionist flagged the protein targets, I had new protein targets working in the app that evening. The research didn’t go away; it moved inside the build loop.</Step>
+          <Step n={2} title="Honesty is a design material.">Showing a range instead of a single number made the AI more trustworthy, not less. It’s the same lesson as Plunk: people trust an uncertain number when they can see why it’s uncertain.</Step>
+          <Step n={3} title="Test the obvious fix first.">Database grounding was the answer everyone expects, and in my test it made estimates worse. A small experiment kept me from building the wrong feature.</Step>
+          <Step n={4} title="Directing agents is still design work.">The briefs, the boundaries and the review gate are where my judgment went. The agents wrote code; the decisions stayed mine.</Step>
+          <Step n={5} title="Privacy has to be the default.">Most of my testers aren’t technical and may never notice where their data lives. That’s the point: protection that depends on people going looking for it doesn’t protect most people.</Step>
+          <Step n={6} title="Honest isn’t the same as useful.">Testers still find ranges too wide. A range that’s true but too wide to act on fails people in a different way, and finding the width people will accept is the work I’m doing now.</Step>
+        </ol>
+        <h3 class="type-h3">What I’d do differently</h3>
+        <p>Put experts and testers in the loop sooner. When building is this fast, the slow part is feedback. My protein targets ran for weeks before a nutritionist saw them, and the fix took one day once one did. Next time I’d get a domain expert and real users looking at it in the first few weeks, not the last few.</p>
+      </section>
+
+      <nav class="next" aria-labelledby="next-label">
+        <p id="next-label" class="type-label next__label">Next project</p>
+        <ol class="next__list"><ProjectRow project={next} index={2} size="compact" /></ol>
+      </nav>
+    </article>
+  </div>
+</SiteLayout>
+
+<script>
+  // Scroll-spy: the active section is the last one whose top has crossed the top third of the viewport.
+  const links = new Map<string, HTMLElement>();
+  document.querySelectorAll<HTMLElement>('[data-spy-link]').forEach((a) => links.set(a.dataset.spyLink!, a));
+  const sections = [...document.querySelectorAll<HTMLElement>('[data-spy]')];
+  const steps = [...document.querySelectorAll<HTMLElement>('[data-step]')];
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const line = innerHeight / 3;
+    let active = sections[0]?.dataset.spy;
+    for (const s of sections) if (s.getBoundingClientRect().top <= line) active = s.dataset.spy;
+    links.forEach((a, id) => (id === active ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    // A step is active while it spans the top third line.
+    for (const st of steps) {
+      const r = st.getBoundingClientRect();
+      st.toggleAttribute('data-active', r.top <= line && r.bottom > line);
+    }
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update);
+  update();
+</script>
+
+<style>
+  .hero { max-width: calc(var(--layout-wide-width) + 2 * var(--layout-gutter)); margin-inline: auto; padding: var(--space-48) var(--layout-gutter) 0; }
+  .hero__img { aspect-ratio: 1024 / 424; background: var(--color-bg-placeholder); border-radius: var(--radius-md); }
+  @media (min-width: 768px) { .hero { padding-top: var(--space-128); } }
+
+  .layout { padding-inline: var(--layout-gutter); }
+  .aside { display: none; }
+  .reading {
+    max-width: var(--reading-width);
+    margin-inline: auto;
+    padding-top: var(--space-64);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-32);
+  }
+  @media (min-width: 1100px) {
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(var(--layout-sidenav-width), 1fr) minmax(0, var(--reading-width)) minmax(var(--layout-sidenav-width), 1fr);
+      column-gap: var(--space-32);
+      max-width: 1440px;
+      margin-inline: auto;
+    }
+    .aside { display: block; position: sticky; top: var(--space-96); align-self: start; margin-top: 520px; }
+    .reading { grid-column: 2; margin: 0; }
+  }
+
+  /* Prose defaults inside the reading column */
+  .reading :global(p) { margin: 0; }
+  .section > p, .principles { color: var(--color-text-secondary); }
+  .section strong, .principles strong { font-weight: 500; color: var(--color-text-primary); }
+  h2, h3 { margin: 0; }
+  section[id], header[id] { scroll-margin-top: var(--space-32); }
+
+  .title-block { display: flex; flex-direction: column; gap: var(--space-16); }
+  .eyebrow, .status { color: var(--color-text-tertiary); }
+  .title { margin: 0; text-wrap: balance; }
+  .subtitle { color: var(--color-text-secondary); }
+  .tags { display: flex; flex-wrap: wrap; gap: var(--space-8); }
+
+  .summary-card {
+    display: flex; flex-direction: column; gap: var(--gap-sm);
+    padding: var(--inset-lg);
+    background: var(--summary-card-bg);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--summary-card-radius);
+  }
+  .summary-card__eyebrow { color: var(--color-text-accent); }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: var(--gap-lg);
+    margin: 0;
+    padding-block: var(--space-24);
+    border-block: 1px solid var(--color-border-default);
+  }
+  .meta-item { display: flex; flex-direction: column; gap: 6px; }
+  .meta-item dt { color: var(--color-text-tertiary); }
+  .meta-item dd { margin: 0; color: var(--color-text-primary); }
+
+  .section { display: flex; flex-direction: column; gap: var(--space-32); padding-top: var(--space-64); }
+  .section > h2 { margin-bottom: calc(var(--gap-md) - var(--space-32)); }
+  .section > h3 + p { margin-top: calc(var(--space-32) * -1 + var(--space-16)); }
+  .steps { margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-32); }
+  .principles { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+
+  .hypothesis { padding-left: var(--space-24); color: var(--color-text-accent); font-weight: 700; }
+  .hypothesis span { font-weight: 500; }
+
+  .quote { display: flex; gap: 20px; margin: 0; flex-direction: column; padding-left: 22px; border-left: 2px solid var(--color-accent-default); }
+  .quote blockquote { margin: 0; color: var(--color-text-primary); }
+  .quote figcaption { color: var(--color-text-tertiary); margin-top: -8px; }
+  .quote--placeholder { border-left-style: dashed; }
+  .quote--placeholder blockquote { color: var(--color-text-tertiary); }
+
+  .evidence { display: flex; flex-direction: column; gap: var(--gap-lg); margin: 0; }
+  .evidence > figcaption { color: var(--color-text-tertiary); }
+
+  .next { display: flex; flex-direction: column; gap: 12px; padding-top: var(--space-64); }
+  .next__label { color: var(--color-text-tertiary); }
+  .next__list { margin: 0; padding: 0; border-top: 1px solid var(--project-row-divider); }
+</style>

@@ -1,0 +1,17 @@
+---
+// Mono uppercase chip. Never interactive (Figma: Tag).
+interface Props { label: string }
+const { label } = Astro.props;
+---
+<span class="tag type-label">{label}</span>
+<style>
+  .tag {
+    display: inline-flex;
+    padding: 4px var(--space-12);
+    border: 1px solid var(--tag-border);
+    border-radius: var(--tag-radius);
+    color: var(--tag-text);
+    white-space: nowrap;
+    transition: background-color 200ms cubic-bezier(.2, 0, 0, 1), border-color 200ms cubic-bezier(.2, 0, 0, 1);
+  }
+</style>

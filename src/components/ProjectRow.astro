@@ -1,0 +1,187 @@
+---
+// Figma: Project row (Components 2:91). Large = featured projects, Compact = smaller items.
+// Hover (also :focus-visible): row bg, index badge fills with accent, meta darkens, tags fill,
+// action fades in and drifts right by --project-row-action-drift. 200ms, cubic-bezier(.2,0,0,1).
+// The whole row is the link; the action button is a visual cue only (aria-hidden).
+// Rows without href render static: no link, no hover.
+import Tag from './Tag.astro';
+import Icon from './Icon.astro';
+import type { Project } from '../data/site';
+
+interface Props { project: Project; index: number; size?: 'large' | 'compact'; headingLevel?: 'h2' | 'h3' }
+const { project, index, size = 'large', headingLevel = 'h3' } = Astro.props;
+const Wrapper = project.href ? 'a' : 'div';
+const Heading = headingLevel;
+---
+<li class:list={['row-wrap', `row-wrap--${size}`]}>
+  <Wrapper href={project.href} class:list={['row', `row--${size}`, { 'row--link': project.href }]}>
+    <span class="badge type-label-index" aria-hidden="true">{index}</span>
+    {size === 'large' ? (
+      <>
+        <div class="content">
+          {project.meta && <p class="meta type-label-index">{project.meta}</p>}
+          <div class="title-summary">
+            <Heading class="title type-h1">{project.title}</Heading>
+            <p class="summary type-body-lg">{project.summary}</p>
+          </div>
+          <div class="tags">{project.tags.map((t) => <Tag label={t} />)}</div>
+        </div>
+        <div class="image" aria-hidden="true"></div>
+        {project.href && (
+          <>
+            <span class="action action--text type-nav" aria-hidden="true"><span>Read the case study</span><span>→</span></span>
+            <span class="action action--icon" aria-hidden="true"><Icon name="arrow-right" /></span>
+          </>
+        )}
+      </>
+    ) : (
+      <>
+        <div class="text">
+          <Heading class="title type-h3">{project.title}</Heading>
+          <p class="summary type-small">{project.summary}</p>
+        </div>
+        <span class="compact-tag">{project.tags[0] && <Tag label={project.tags[0]} />}</span>
+        <span class:list={['action-slot', { 'action-slot--empty': !project.href }]} aria-hidden="true">
+          {project.href && <span class="action action--icon"><Icon name="arrow-right" /></span>}
+        </span>
+      </>
+    )}
+  </Wrapper>
+</li>
+
+<style>
+  .row-wrap { container-type: inline-size; list-style: none; }
+  .row {
+    --ease: cubic-bezier(.2, 0, 0, 1);
+    position: relative;
+    display: flex;
+    color: var(--color-text-primary);
+    text-decoration: none;
+    border-bottom: 1px solid var(--project-row-divider);
+    transition: background-color 200ms var(--ease);
+  }
+  .row h2, .row h3 { margin: 0; }
+  .row p { margin: 0; }
+
+  /* Index badge */
+  .badge {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--project-row-index-border);
+    border-radius: var(--radius-full);
+    color: var(--project-row-index-text);
+    transition: background-color 200ms var(--ease), border-color 200ms var(--ease), color 200ms var(--ease);
+  }
+
+  /* Large */
+  .row--large {
+    gap: var(--space-48);
+    align-items: flex-start;
+    padding: var(--space-24) var(--space-40) var(--space-40) var(--space-24);
+  }
+  .content {
+    flex: 1 1 0;
+    min-width: 320px;
+    display: flex;
+    flex-direction: column;
+    padding: 13.5px var(--space-80) 0 0;
+    min-height: 248px;
+  }
+  .meta { color: var(--project-row-meta); transition: color 200ms var(--ease); }
+  .title-summary {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--gap-sm);
+    padding-block: var(--space-24);
+  }
+  .row--large .summary { color: var(--color-text-secondary); max-width: 34em; }
+  .tags { display: flex; flex-wrap: wrap; gap: var(--space-8); }
+  .image {
+    flex: 1 1 0;
+    min-width: 240px;
+    max-width: 440px;
+    aspect-ratio: 440 / 248;
+    background: var(--color-bg-placeholder);
+    border-radius: var(--radius-md);
+  }
+
+  /* Hover actions: rest is faded and shifted left by the drift. */
+  .action {
+    position: absolute;
+    top: var(--space-48);
+    right: var(--space-24);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--button-primary-bg);
+    color: var(--button-primary-text);
+    border-radius: var(--button-radius);
+    opacity: 0;
+    transform: translateX(calc(-1 * var(--project-row-action-drift)));
+    pointer-events: none;
+    transition: opacity 200ms var(--ease), transform 200ms var(--ease);
+  }
+  .action--text { gap: var(--gap-xl); padding: var(--button-padding-y) var(--button-padding-x); white-space: nowrap; }
+  .action--icon { padding: var(--button-icon-padding); }
+  .row--large .action--icon { display: none; }
+
+  /* Compact */
+  .row--compact { gap: var(--space-24); align-items: center; padding: var(--space-16) var(--space-24); }
+  .text { flex: 1 1 0; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--space-24); }
+  .row--compact .title { flex: 0 0 250px; }
+  .row--compact .summary { flex: 1 1 280px; color: var(--project-row-summary-compact); transition: color 200ms var(--ease); }
+  .action-slot { flex: 0 0 76px; display: flex; justify-content: flex-end; position: relative; min-height: 44px; }
+  .row--compact .action { position: static; }
+
+  /* Hover and keyboard focus, links only */
+  .row--link:hover, .row--link:focus-visible { background: var(--project-row-bg-hover); }
+  .row--link:hover .badge, .row--link:focus-visible .badge {
+    background: var(--project-row-index-bg-hover);
+    border-color: var(--project-row-index-bg-hover);
+    color: var(--project-row-index-text-hover);
+  }
+  .row--link:hover .meta, .row--link:focus-visible .meta { color: var(--project-row-meta-hover); }
+  .row--link:hover .summary, .row--link:focus-visible .summary { color: var(--color-text-secondary); }
+  .row--link:hover :global(.tag), .row--link:focus-visible :global(.tag) {
+    background: var(--project-row-tag-bg-hover);
+    border-color: transparent;
+  }
+  .row--link:hover .action, .row--link:focus-visible .action { opacity: 1; transform: translateX(0); }
+  .row--link:focus-visible { outline-offset: -2px; }
+  @media (prefers-reduced-motion: reduce) {
+    .action { transform: none !important; }
+  }
+
+  /* Under a 900px row the text action becomes the round icon button. */
+  @container (max-width: 900px) {
+    .row--large .action--text { display: none; }
+    .row--large .action--icon { display: inline-flex; }
+    .content { padding-right: 0; }
+  }
+  /* Under 768px the image moves under the text. */
+  @container (max-width: 768px) {
+    .row--large { flex-wrap: wrap; gap: var(--space-24); padding: var(--space-24) var(--space-16) var(--space-32); }
+    .content { flex-basis: calc(100% - 48px - var(--space-24)); min-width: 0; min-height: 0; padding-top: 0; }
+    .image { flex: 1 1 100%; max-width: none; min-width: 0; margin-left: calc(48px + var(--space-24)); }
+    .title-summary { padding-block: var(--space-12) var(--space-20); }
+    .row--large .action { top: var(--space-16); right: var(--space-16); }
+  }
+  /* Phones: badge sits above the text, everything full width. */
+  @container (max-width: 520px) {
+    .row--large { flex-direction: column; gap: var(--space-16); }
+    .content { flex-basis: auto; width: 100%; }
+    .image { margin-left: 0; width: 100%; }
+    .row--compact { gap: var(--space-16); padding-inline: var(--space-12); }
+    .row--compact .title { flex-basis: 100%; }
+    .action-slot--empty { display: none; }
+  }
+  @container (max-width: 480px) {
+    .compact-tag { display: none; }
+    .action-slot { flex-basis: 44px; }
+  }
+</style>

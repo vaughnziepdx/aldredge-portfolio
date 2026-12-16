@@ -1,0 +1,19 @@
+---
+// Stub so the header link resolves. The about page is its own step (build order step 5).
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Button from '../components/Button.astro';
+---
+<SiteLayout title="About · Vaughn Aldredge" current="About">
+  <section class="about">
+    <p class="type-label eyebrow">About</p>
+    <h1 class="type-display-l">Senior product designer with an AI lens.</h1>
+    <p class="type-body-lg body">I design AI products, prototype with working AI, and ship what I design. The full about page is on its way.</p>
+    <Button href="/" variant="secondary">See the projects</Button>
+  </section>
+</SiteLayout>
+<style>
+  .about { max-width: 1440px; margin-inline: auto; padding: var(--space-128) var(--layout-gutter) var(--space-64); display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-24); }
+  .about h1, .about p { margin: 0; max-width: 18em; }
+  .eyebrow { color: var(--color-text-tertiary); }
+  .body { color: var(--color-text-secondary); max-width: 32em !important; }
+</style>

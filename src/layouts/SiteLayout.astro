@@ -1,0 +1,31 @@
+---
+// Page frame for the rebuild: header, main, footer. Fonts and tokens come from RebuildLayout.
+import RebuildLayout from './RebuildLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Footer from '../components/Footer.astro';
+interface Props { title: string; description?: string; current?: string }
+const { title, description, current } = Astro.props;
+---
+<RebuildLayout title={title} description={description}>
+  <a class="skip-link type-nav" href="#main">Skip to content</a>
+  <SiteHeader current={current} />
+  <main id="main" tabindex="-1">
+    <slot />
+  </main>
+  <Footer />
+</RebuildLayout>
+<style>
+  .skip-link {
+    position: absolute;
+    left: var(--layout-gutter);
+    top: var(--space-8);
+    z-index: 10;
+    padding: var(--space-8) var(--space-12);
+    border-radius: var(--radius-md);
+    background: var(--button-primary-bg);
+    color: var(--button-primary-text);
+    transform: translateY(-200%);
+  }
+  .skip-link:focus { transform: none; }
+  main:focus { outline: none; }
+</style>

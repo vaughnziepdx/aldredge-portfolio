@@ -1,0 +1,25 @@
+---
+// Figma: "Section · Projects / More work / Small builds". Mono label and count,
+// a rule on top of the list, and every row closes itself with its own bottom rule.
+import ProjectRow from './ProjectRow.astro';
+import type { Project } from '../data/site';
+interface Props { id: string; label: string; items: Project[]; size?: 'large' | 'compact' }
+const { id, label, items, size = 'large' } = Astro.props;
+const count = String(items.length).padStart(2, '0');
+---
+<section class="project-section" id={id} aria-labelledby={`${id}-label`}>
+  <div class="label-row type-label">
+    <h2 id={`${id}-label`} class="label">{label}</h2>
+    <span class="count" aria-hidden="true">{count}</span>
+  </div>
+  <ol class="list">
+    {items.map((p, i) => <ProjectRow project={p} index={i + 1} size={size} />)}
+  </ol>
+</section>
+<style>
+  .project-section { scroll-margin-top: var(--space-24); }
+  .label-row { display: flex; justify-content: space-between; padding-bottom: var(--space-16); }
+  .label { all: unset; color: var(--color-text-primary); }
+  .count { color: var(--color-text-tertiary); }
+  .list { margin: 0; padding: 0; border-top: 1px solid var(--project-row-divider); }
+</style>
