@@ -114,7 +114,7 @@
     "project-row/index-bg-hover": "color/accent/default",
     "project-row/index-text-hover": "color/text/on-accent",
     "project-row/meta": "color/text/subtle",
-    "project-row/meta-hover": "color/text/tertiary",
+    "project-row/meta-hover": "color/text/secondary",
     "project-row/summary-compact": "color/text/tertiary",
     "project-row/summary-compact-hover": "color/text/secondary",
     "project-row/tag-bg-hover": "color/bg/highlight",

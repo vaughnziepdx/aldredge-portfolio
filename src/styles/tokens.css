@@ -354,7 +354,7 @@
   --project-row-index-bg-hover: var(--color-accent-default);
   --project-row-index-text-hover: var(--color-text-on-accent);
   --project-row-meta: var(--color-text-subtle);
-  --project-row-meta-hover: var(--color-text-tertiary);
+  --project-row-meta-hover: var(--color-text-secondary);
   --project-row-summary-compact: var(--color-text-tertiary);
   --project-row-summary-compact-hover: var(--color-text-secondary);
   --project-row-tag-bg-hover: var(--color-bg-highlight);
