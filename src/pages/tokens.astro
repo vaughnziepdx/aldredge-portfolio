@@ -1,0 +1,480 @@
+---
+// Token preview: renders every Figma style guide token straight from
+// tokens/figma-tokens.json, in light and dark side by side.
+import RebuildLayout from '../layouts/RebuildLayout.astro';
+import tokens from '../../tokens/figma-tokens.json';
+
+const css = (p: string) => '--' + p.replace(/\//g, '-');
+
+// Contrast (WCAG 2.x) for text tokens, computed at build time from the JSON.
+const prim = tokens.primitives as Record<string, string>;
+const lum = (hex: string) => {
+  const c = [0, 2, 4].map((i) => parseInt(hex.slice(1 + i, 3 + i), 16) / 255)
+    .map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+};
+const ratio = (a: string, b: string) => {
+  const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m);
+  return (x + 0.05) / (y + 0.05);
+};
+
+const { $modes, ...semantic } = tokens.color as Record<string, any>;
+const semanticGroups: Record<string, [string, [string, string]][]> = {};
+for (const [name, pair] of Object.entries(semantic)) {
+  const group = name.split('/')[1];
+  (semanticGroups[group] ??= []).push([name, pair]);
+}
+const canvas = { light: prim[semantic['color/bg/canvas'][0]], dark: prim[semantic['color/bg/canvas'][1]] };
+const contrast = (name: string, mode: 0 | 1) => {
+  if (!name.startsWith('color/text/') || name.endsWith('on-accent') || name.endsWith('inverse')) return null;
+  const hex = prim[semantic[name][mode]];
+  if (!hex) return null;
+  return ratio(hex, mode === 0 ? canvas.light : canvas.dark);
+};
+
+const ramps: Record<string, [string, string][]> = {};
+for (const [name, hex] of Object.entries(prim)) {
+  const ramp = name.split('/')[1];
+  (ramps[ramp] ??= []).push([name, hex]);
+}
+const alphaSteps = tokens.alphaRamps.steps;
+const alphaRamps = Object.keys(tokens.alphaRamps).filter((k) => k.startsWith('color/'));
+
+const textStyles = Object.entries(tokens.textStyles);
+const typeSteps = Object.entries(tokens.type).filter(([k]) => k.startsWith('type/step/')) as [string, number[]][];
+const spacePrims = Object.entries(tokens.space).filter(([k]) => k.startsWith('space/')) as [string, number][];
+const spaceSemantic = Object.entries(tokens.space).filter(([k]) => /^(gap|inset)\//.test(k) || k === 'layout/gutter') as [string, string[]][];
+const spaceVal = (v: string) => (tokens.space as any)[v];
+const radii = Object.entries(tokens.space).filter(([k]) => k.startsWith('radius/')) as [string, number][];
+const components = Object.entries(tokens.component);
+const themes = [
+  { id: 'light', label: 'Light' },
+  { id: 'dark', label: 'Dark' },
+] as const;
+---
+<RebuildLayout title="Tokens · aldredge.io style guide v0.1">
+  <div class="page">
+    <header class="masthead">
+      <p class="type-label eyebrow">Style guide v0.1 · tokens in code</p>
+      <h1 class="type-display-l">Tokens</h1>
+      <p class="type-body-lg lede">
+        Every value here is generated from the Figma variables (5 collections) by
+        <code>npm run tokens</code>. Names map 1:1: <code>color/text/primary</code> in Figma is
+        <code>--color-text-primary</code> in CSS.
+      </p>
+      <div class="theme-switch" role="group" aria-label="Page theme">
+        <span class="type-label">Page theme</span>
+        <button type="button" data-set-theme="system" aria-pressed="true">System</button>
+        <button type="button" data-set-theme="light" aria-pressed="false">Light</button>
+        <button type="button" data-set-theme="dark" aria-pressed="false">Dark</button>
+      </div>
+    </header>
+
+    <!-- ── Semantic color, both modes side by side ── -->
+    <section class="block">
+      <h2 class="section-title">2 Color: semantic, light and dark</h2>
+      <p class="type-small note">Contrast is against <code>color/bg/canvas</code> in each mode. Text needs 4.5:1.</p>
+      <div class="pair">
+        {themes.map((t) => (
+          <div class="panel" data-theme={t.id}>
+            <p class="type-label panel-label">{t.label}</p>
+            {Object.entries(semanticGroups).map(([group, items]) => (
+              <div class="group">
+                <h3 class="type-label group-title">{group}</h3>
+                <ul class="swatch-list">
+                  {items.map(([name, pair]) => {
+                    const mode = t.id === 'light' ? 0 : 1;
+                    const c = contrast(name, mode);
+                    return (
+                      <li class="swatch-row">
+                        <span class="chip" style={`background: var(${css(name)})`}></span>
+                        <span class="swatch-meta">
+                          <code class="type-small">{css(name)}</code>
+                          <span class="type-small dim">→ {pair[mode]}</span>
+                        </span>
+                        {name.startsWith('color/text/') && (
+                          <span class="sample type-body" style={`color: var(${css(name)})`}>Aa</span>
+                        )}
+                        {c !== null && (
+                          <span class:list={['type-label-index', 'ratio', { fail: c < 4.5 }]}>{c.toFixed(2)}</span>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- ── Components in both modes ── -->
+    <section class="block">
+      <h2 class="section-title">5 Component: samples</h2>
+      <p class="type-small note">Hover the rows and buttons. Each sample uses only component tokens.</p>
+      <div class="pair">
+        {themes.map((t) => (
+          <div class="panel" data-theme={t.id}>
+            <p class="type-label panel-label">{t.label}</p>
+
+            <div class="demo-row">
+              <a href="#" class="btn btn-primary type-nav">Read the case study</a>
+              <a href="#" class="btn btn-secondary type-nav">All projects</a>
+              <a href="#" class="icon-btn" aria-label="Next project">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+            </div>
+
+            <div class="demo-row">
+              <span class="tag type-small">Food logging</span>
+              <span class="tag type-small">AI</span>
+              <span class="status status-success type-small">Shipped</span>
+              <span class="status status-caution type-small">In review</span>
+              <span class="status status-danger type-small">Blocked</span>
+            </div>
+
+            <ul class="project-list">
+              <li>
+                <a href="#" class="project-row">
+                  <span class="index type-label-index">1</span>
+                  <span class="row-text">
+                    <span class="type-label row-meta">Cheebo · 2026</span>
+                    <span class="row-title">Getting people to trust an uncertain number</span>
+                    <span class="row-tags">
+                      <span class="tag type-small">iOS</span>
+                      <span class="tag type-small">AI</span>
+                    </span>
+                  </span>
+                  <span class="row-action btn btn-primary type-nav">Read the case study
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="#" class="project-row">
+                  <span class="index type-label-index">2</span>
+                  <span class="row-text">
+                    <span class="type-label row-meta">Plunk · 2021</span>
+                    <span class="row-title">Plunk's trust test</span>
+                    <span class="row-tags"><span class="tag type-small">Experiment</span></span>
+                  </span>
+                  <span class="row-action btn btn-primary type-nav">Read the case study
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </span>
+                </a>
+              </li>
+            </ul>
+
+            <div class="demo-split">
+              <nav class="sidenav type-nav" aria-label="Sample section nav">
+                <a href="#" class="sidenav-item">Summary</a>
+                <a href="#" class="sidenav-item is-active" aria-current="true">Problem</a>
+                <a href="#" class="sidenav-item">Process</a>
+                <a href="#" class="sidenav-item">Outcome</a>
+              </nav>
+              <div class="summary-card">
+                <p class="type-label summary-label">Summary</p>
+                <p class="type-body">A summary card on <code>summary-card/bg</code>, with <span class="accent-text">accent text</span> and a <a href="#" class="link">link</a>.</p>
+              </div>
+            </div>
+
+            <figure class="shadow-demo">
+              <div class="device device-shot" style="--shadow-scale: 0.17"></div>
+              <figcaption class="type-small dim"><code>--shadow-device</code> at --shadow-scale 0.17 (220 / 1310)</figcaption>
+            </figure>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- ── Type ── -->
+    <section class="block">
+      <h2 class="section-title">3 Type: text styles</h2>
+      <p class="type-small note">Sizes are fluid: the Mobile value at a 375px window, the Desktop value at 1280px. Resize to see the live size.</p>
+      <ul class="type-list">
+        {textStyles.map(([key, s]) => (
+          <li class="type-item">
+            <div class="type-meta">
+              <code class="type-small">.type-{key}</code>
+              <span class="type-small dim">{s.figma}</span>
+              <span class="type-small dim live-size" data-live-size></span>
+            </div>
+            <p class={`type-${key} type-sample`}>
+              {key.startsWith('label') ? 'Case study · 2026' : key === 'serif-quote' ? '“Research moved inside the build loop.”' : 'Building is the research now'}
+            </p>
+          </li>
+        ))}
+      </ul>
+      <table class="data type-small">
+        <thead><tr><th>Step</th><th>Mobile</th><th>Desktop</th><th>Live</th></tr></thead>
+        <tbody>
+          {typeSteps.map(([k, [d, m]]) => (
+            <tr><td><code>{css(k)}</code></td><td>{m}px</td><td>{d}px</td><td><span data-live-var={css(k)}></span></td></tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ── Primitives ── -->
+    <section class="block">
+      <h2 class="section-title">1 Primitives</h2>
+      {Object.entries(ramps).map(([ramp, items]) => (
+        <div class="ramp">
+          <h3 class="type-label group-title">{ramp}</h3>
+          <div class="ramp-row">
+            {items.map(([name, hex]) => (
+              <div class="ramp-cell">
+                <span class="ramp-chip" style={`background: var(${css(name)})`}></span>
+                <code class="type-label-index">{name.split('/')[2]}</code>
+                <span class="type-small dim">{hex}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+      {alphaRamps.map((ramp) => (
+        <div class="ramp">
+          <h3 class="type-label group-title">{ramp.split('/')[1]}</h3>
+          <div class="ramp-row checker">
+            {alphaSteps.map((s) => (
+              <div class="ramp-cell">
+                <span class="ramp-chip" style={`--chip-fill: var(${css(`${ramp}/${s}`)})`}></span>
+                <code class="type-label-index">{s}</code>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </section>
+
+    <!-- ── Space ── -->
+    <section class="block">
+      <h2 class="section-title">4 Space</h2>
+      <div class="space-grid">
+        <div>
+          <h3 class="type-label group-title">Primitives</h3>
+          <ul class="space-list">
+            {spacePrims.map(([k, v]) => (
+              <li><code class="type-small">{css(k)}</code><span class="bar" style={`width: var(${css(k)})`}></span><span class="type-small dim">{v}px · Tailwind {v / 4}</span></li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 class="type-label group-title">Semantic (fluid)</h3>
+          <ul class="space-list">
+            {spaceSemantic.map(([k, [d, m]]) => (
+              <li><code class="type-small">{css(k)}</code><span class="bar" style={`width: var(${css(k)})`}></span><span class="type-small dim">{spaceVal(m)} → {spaceVal(d)}px · <span data-live-var={css(k)}></span></span></li>
+            ))}
+          </ul>
+          <h3 class="type-label group-title">Radius</h3>
+          <div class="radius-row">
+            {radii.map(([k, v]) => (
+              <div class="radius-cell"><span class="radius-chip" style={`border-radius: var(${css(k)})`}></span><code class="type-label-index">{k.split('/')[1]} · {v}</code></div>
+            ))}
+          </div>
+          <h3 class="type-label group-title">Layout</h3>
+          <ul class="type-small plain">
+            <li><code>--layout-reading-width</code> 640px max (text and images share one edge)</li>
+            <li><code>--layout-wide-width</code> 1024px max (hero breakout)</li>
+            <li><code>--layout-max-width</code> 1280px</li>
+            <li><code>--layout-sidenav-width</code> 176px, shown from 1100px up</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Component token table ── -->
+    <section class="block">
+      <h2 class="section-title">5 Component: token map</h2>
+      <table class="data type-small">
+        <thead><tr><th>CSS</th><th>Aliases</th></tr></thead>
+        <tbody>
+          {components.map(([k, v]) => (
+            <tr><td><code>{css(k)}</code></td><td><code>{typeof v === 'string' ? css(v) : v}</code></td></tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  </div>
+</RebuildLayout>
+
+<script>
+  // Theme switch: System removes the attribute so the OS decides.
+  const root = document.documentElement;
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-set-theme]');
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const v = b.dataset.setTheme!;
+      if (v === 'system') root.removeAttribute('data-theme');
+      else root.setAttribute('data-theme', v);
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    }),
+  );
+
+  // Live computed sizes, so the fluid values can be checked at any width.
+  const probe = document.createElement('div');
+  probe.style.position = 'absolute';
+  probe.style.visibility = 'hidden';
+  document.body.appendChild(probe);
+  function update() {
+    document.querySelectorAll<HTMLElement>('[data-live-size]').forEach((el) => {
+      const sample = el.closest('.type-item')?.querySelector('.type-sample');
+      if (sample) el.textContent = `now ${Math.round(parseFloat(getComputedStyle(sample).fontSize) * 10) / 10}px`;
+    });
+    document.querySelectorAll<HTMLElement>('[data-live-var]').forEach((el) => {
+      probe.style.width = `var(${el.dataset.liveVar})`;
+      el.textContent = `now ${Math.round(probe.getBoundingClientRect().width * 10) / 10}px`;
+    });
+  }
+  update();
+  addEventListener('resize', update);
+</script>
+
+<style>
+  .page {
+    max-width: var(--layout-max-width);
+    margin-inline: auto;
+    padding: var(--gap-xl) var(--layout-gutter) var(--gap-section);
+  }
+  code { font-family: var(--font-mono); font-size: 0.92em; }
+  .dim { color: var(--color-text-tertiary); }
+  .note { color: var(--color-text-secondary); margin-bottom: var(--gap-lg); }
+
+  .masthead { max-width: var(--layout-reading-width); margin-bottom: var(--gap-section); }
+  .eyebrow { color: var(--color-text-subtle); margin-bottom: var(--gap-sm); }
+  .lede { color: var(--color-text-secondary); margin-top: var(--gap-md); }
+  .theme-switch { display: flex; align-items: center; gap: var(--gap-sm); margin-top: var(--gap-lg); flex-wrap: wrap; }
+  .theme-switch .type-label { color: var(--color-text-subtle); margin-right: var(--gap-xs); }
+  .theme-switch button {
+    font: inherit; font-family: var(--font-sans); font-size: var(--type-size-small); font-weight: 500;
+    padding: var(--space-8) var(--space-16); border-radius: var(--radius-full);
+    border: 1px solid var(--color-border-strong); background: transparent; color: var(--color-text-primary); cursor: pointer;
+  }
+  .theme-switch button[aria-pressed="true"] { background: var(--color-bg-inverse); color: var(--color-text-inverse); border-color: transparent; }
+
+  .block { margin-bottom: var(--gap-section); }
+  .section-title { margin-bottom: var(--gap-sm); }
+
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: var(--gap-lg); }
+  .panel {
+    background: var(--color-bg-canvas); color: var(--color-text-primary);
+    border: 1px solid var(--color-border-default); border-radius: var(--radius-lg);
+    padding: var(--inset-lg);
+  }
+  .panel-label { color: var(--color-text-subtle); margin-bottom: var(--gap-md); }
+  .group + .group { margin-top: var(--gap-lg); }
+  .group-title { color: var(--color-text-subtle); margin: var(--gap-lg) 0 var(--gap-sm); }
+  .group .group-title { margin-top: 0; }
+  .swatch-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-8); }
+  .swatch-row { display: grid; grid-template-columns: 32px 1fr auto auto; align-items: center; gap: var(--gap-md); }
+  .chip { width: 32px; height: 32px; border-radius: var(--radius-md); border: 1px solid var(--color-border-default); }
+  .swatch-meta { display: flex; flex-direction: column; min-width: 0; }
+  .swatch-meta code { overflow-wrap: anywhere; }
+  .swatch-meta .dim { font-size: 12px; }
+  .sample { font-weight: 500; }
+  .ratio { color: var(--color-text-success); min-width: 3.2em; text-align: right; }
+  .ratio.fail { color: var(--color-text-danger); }
+
+  /* Components */
+  .demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap-sm); margin-bottom: var(--gap-lg); }
+  .btn {
+    display: inline-flex; align-items: center; gap: var(--space-8);
+    padding: var(--button-padding-y) var(--button-padding-x);
+    border-radius: var(--button-radius); text-decoration: none; line-height: 20px;
+    transition: background-color 150ms ease;
+  }
+  .btn-primary { background: var(--button-primary-bg); color: var(--button-primary-text); }
+  .btn-primary:hover { background: var(--button-primary-bg-hover); }
+  .btn-secondary { border: 1px solid var(--button-secondary-border); color: var(--button-secondary-text); padding-block: calc(var(--button-padding-y) - 1px); }
+  .btn-secondary:hover { background: var(--button-secondary-bg-hover); }
+  .icon-btn {
+    display: inline-grid; place-items: center;
+    width: calc(var(--button-icon-size) + 2 * var(--button-icon-padding)); aspect-ratio: 1;
+    border-radius: var(--button-radius); background: var(--button-primary-bg); color: var(--button-primary-text);
+    transition: background-color 150ms ease;
+  }
+  .icon-btn:hover { background: var(--button-primary-bg-hover); }
+  .icon-btn svg { width: var(--button-icon-size); height: var(--button-icon-size); }
+
+  .tag {
+    display: inline-flex; padding: var(--space-2) var(--space-12);
+    border: 1px solid var(--tag-border); border-radius: var(--tag-radius); color: var(--tag-text);
+    transition: background-color 200ms ease;
+  }
+  .status { display: inline-flex; padding: var(--space-2) var(--space-12); border-radius: var(--radius-full); border: 1px solid; }
+  .status-success { color: var(--color-text-success); background: var(--color-bg-success); border-color: var(--color-border-success); }
+  .status-caution { color: var(--color-text-caution); background: var(--color-bg-caution); border-color: var(--color-border-caution); }
+  .status-danger { color: var(--color-text-danger); background: var(--color-bg-danger); border-color: var(--color-border-danger); }
+
+  /* Project rows: rule above the list, rule below each row (16 Dec note). */
+  .project-list { list-style: none; padding: 0; margin: 0 0 var(--gap-lg); border-top: 1px solid var(--project-row-divider); }
+  .project-list li { border-bottom: 1px solid var(--project-row-divider); }
+  .project-row {
+    display: grid; grid-template-columns: auto 1fr auto; align-items: start; gap: var(--gap-md);
+    padding: calc(var(--project-row-padding-y) / 2) var(--space-8);
+    text-decoration: none; color: inherit; overflow: hidden;
+    transition: background-color 200ms ease, padding 200ms ease;
+  }
+  .index {
+    display: inline-grid; place-items: center; min-width: 32px; height: 32px; padding-inline: var(--space-8);
+    border: 1px solid var(--project-row-index-border); border-radius: var(--radius-full); color: var(--project-row-index-text);
+    transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+  }
+  .row-text { display: flex; flex-direction: column; gap: var(--space-8); min-width: 0; }
+  .row-meta { color: var(--project-row-meta); transition: color 200ms ease; }
+  .row-title { font-family: var(--font-sans); font-weight: 500; font-size: var(--type-size-h3); line-height: 1.2; letter-spacing: -0.01em; }
+  .row-tags { display: flex; gap: var(--space-8); flex-wrap: wrap; }
+  .row-action { opacity: 0; transform: translateX(calc(-1 * var(--project-row-action-drift))); transition: opacity 250ms ease, transform 250ms ease; align-self: center; white-space: nowrap; }
+  .project-row:hover, .project-row:focus-visible { background: var(--project-row-bg-hover); padding-inline: var(--project-row-inset-hover); }
+  .project-row:hover .index, .project-row:focus-visible .index { background: var(--project-row-index-bg-hover); color: var(--project-row-index-text-hover); border-color: transparent; }
+  .project-row:hover .row-meta, .project-row:focus-visible .row-meta { color: var(--project-row-meta-hover); }
+  .project-row:hover .tag, .project-row:focus-visible .tag { background: var(--project-row-tag-bg-hover); }
+  .project-row:hover .row-action, .project-row:focus-visible .row-action { opacity: 1; transform: none; }
+  @media (max-width: 640px) { .row-action { display: none; } }
+
+  .demo-split { display: grid; grid-template-columns: 140px 1fr; gap: var(--gap-lg); align-items: start; margin-bottom: var(--gap-lg); }
+  @media (max-width: 480px) { .demo-split { grid-template-columns: 1fr; } }
+  .sidenav { display: flex; flex-direction: column; border-left: 2px solid var(--sidenav-marker-track); }
+  .sidenav-item { padding: var(--space-4) var(--space-12); color: var(--sidenav-item-default); text-decoration: none; margin-left: -2px; border-left: 2px solid transparent; }
+  .sidenav-item:hover { color: var(--sidenav-item-hover); }
+  .sidenav-item.is-active { color: var(--sidenav-item-active); border-left-color: var(--sidenav-marker); }
+  .summary-card { background: var(--summary-card-bg); border-radius: var(--summary-card-radius); padding: var(--inset-lg); }
+  .summary-label { color: var(--color-text-subtle); margin-bottom: var(--space-8); }
+  .accent-text { color: var(--color-text-accent); }
+  .link { color: var(--color-text-primary); text-decoration-line: underline; text-decoration-color: var(--color-accent-default); text-underline-offset: 3px; }
+  .link:hover { color: var(--color-text-accent); }
+
+  .shadow-demo { display: flex; align-items: center; gap: var(--gap-lg); margin: 0; padding: var(--gap-md) 0 var(--gap-sm); }
+  .device { width: 110px; aspect-ratio: 9 / 19.5; border-radius: 18px; background: var(--color-bg-placeholder); }
+
+  /* Type */
+  .type-list { list-style: none; padding: 0; margin: 0 0 var(--gap-xl); border-top: 1px solid var(--color-border-default); }
+  .type-item { display: grid; grid-template-columns: minmax(180px, 240px) 1fr; gap: var(--gap-lg); padding: var(--gap-md) 0; border-bottom: 1px solid var(--color-border-default); align-items: baseline; }
+  .type-meta { display: flex; flex-direction: column; }
+  .type-sample { margin: 0; overflow-wrap: anywhere; }
+  @media (max-width: 640px) { .type-item { grid-template-columns: 1fr; gap: var(--gap-sm); } }
+
+  .data { width: 100%; border-collapse: collapse; }
+  .data th { text-align: left; font-weight: 500; color: var(--color-text-tertiary); }
+  .data th, .data td { padding: var(--space-8) var(--space-12) var(--space-8) 0; border-bottom: 1px solid var(--color-border-default); vertical-align: top; }
+
+  /* Primitives */
+  .ramp { margin-bottom: var(--gap-md); }
+  .ramp-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: var(--space-8); }
+  .ramp-cell { display: flex; flex-direction: column; gap: var(--space-4); }
+  .ramp-chip { height: 48px; border-radius: var(--radius-md); border: 1px solid var(--color-border-default); }
+  .ramp-cell .dim { font-size: 11px; }
+  .checker .ramp-chip { background-color: var(--color-bg-raised); }
+  .checker .ramp-chip { background-image: linear-gradient(var(--chip-fill), var(--chip-fill)); }
+
+  /* Space */
+  .space-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--gap-xl); }
+  .space-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-8); }
+  .space-list li { display: grid; grid-template-columns: 150px auto 1fr; align-items: center; gap: var(--gap-md); }
+  .bar { display: block; height: 12px; background: var(--color-accent-default); border-radius: var(--radius-sm); }
+  .radius-row { display: flex; gap: var(--gap-md); flex-wrap: wrap; }
+  .radius-cell { display: flex; flex-direction: column; gap: var(--space-4); align-items: flex-start; }
+  .radius-chip { width: 56px; height: 56px; background: var(--color-bg-placeholder); }
+  .plain { padding-left: 1.1em; color: var(--color-text-secondary); }
+</style>

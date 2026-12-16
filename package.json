@@ -9,11 +9,18 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "tokens": "node scripts/build-tokens.mjs"
   },
   "dependencies": {
-    "@tailwindcss/vite": "^4.2.2",
-    "astro": "^6.1.2",
-    "tailwindcss": "^4.2.2"
+    "@fontsource-variable/instrument-sans": "5.3.1",
+    "@fontsource-variable/jetbrains-mono": "5.3.1",
+    "@fontsource/instrument-serif": "5.3.1",
+    "@tailwindcss/vite": "4.2.2",
+    "astro": "6.1.2",
+    "tailwindcss": "4.2.2"
+  },
+  "overrides": {
+    "vite": "7.3.1"
   }
 }

@@ -1,0 +1,64 @@
+/* ============================================================
+   aldredge.io rebuild: entry stylesheet.
+   Tokens come from the Figma style guide v0.1 via tokens.css (generated).
+   Fonts are self-hosted from @fontsource and imported in RebuildLayout.astro.
+   Main's homepage keeps using global.css until the switch.
+   ============================================================ */
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* Tokens already flip for dark mode, so dark: is rarely needed.
+   When it is, it follows the same rule as the tokens: OS setting, unless data-theme overrides. */
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]) *, :root:not([data-theme="light"])) {
+      @slot;
+    }
+  }
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply type-body;
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-canvas);
+  }
+
+  h1 { @apply type-h1; }
+  h2 { @apply type-h2; }
+  h3 { @apply type-h3; }
+
+  a { color: inherit; }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-bg-highlight);
+    color: var(--color-text-primary);
+  }
+
+  /* Screens are exported without the outer shadow; CSS adds it (decided 9 Dec).
+     Set --shadow-scale on the figure: rendered width / 1310. */
+  .device-shot {
+    box-shadow: var(--shadow-device);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
