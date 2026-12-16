@@ -7,9 +7,9 @@ export const site = {
   // PLACEHOLDER: Vaughn hasn't picked the public address yet. Change it here only.
   email: 'hello@aldredge.io',
   links: {
-    // PLACEHOLDERS until Vaughn supplies the real résumé file and LinkedIn URL.
-    resume: '/resume',
-    linkedin: 'https://www.linkedin.com/',
+    // Hidden from the footer until Vaughn supplies the résumé file and LinkedIn URL (null = not shown).
+    resume: null as string | null,
+    linkedin: null as string | null,
     github: 'https://github.com/vaughnziepdx',
   },
 };
