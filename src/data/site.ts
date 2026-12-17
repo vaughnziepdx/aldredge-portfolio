@@ -40,10 +40,11 @@ export const projects: Project[] = [
   },
   {
     title: 'Plunk’s trust test',
-    meta: 'Experiment · Startup · 2022',
+    meta: 'Experiment · Startup · 2021',
     summary:
       'Realtors didn’t trust our AI home valuations. Showing what drives the value, and letting them change it, cut low-accuracy ratings from 50% to 33%.',
     tags: ['AI product', 'Experiment'],
+    href: '/plunk-trust',
   },
   {
     title: 'Amazon single-page checkout',
