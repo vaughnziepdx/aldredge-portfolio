@@ -69,8 +69,8 @@ export const moreWork: Project[] = [
 
 export const smallBuilds: Project[] = [
   {
-    title: 'MVC blender',
-    summary: 'Three AI tools for a forensic expert, each with one job. She runs the critic on every report.',
+    title: 'Report stress test',
+    summary: 'AI roles, each with one job, that test an expert report the way opposing counsel would.',
     tags: ['AI tool'],
   },
   {
