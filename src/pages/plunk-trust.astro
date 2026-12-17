@@ -28,7 +28,7 @@ const sections = [
 const meta = [
   ['Role', 'Head of design, founding team'],
   ['Team', 'Head of data science, head of product, a product manager, a data engineer and a frontend developer'],
-  ['Timeline', null],
+  ['Timeline', 'First half of 2021'],
   ['Company', 'Plunk, a real estate data startup (2019 to 2023)'],
 ];
 const next = projects[0];
@@ -62,7 +62,7 @@ const next = projects[0];
 
       <dl class="meta-grid">
         {meta.map(([k, v]) => (
-          <div class="meta-item"><dt class="type-label">{k}</dt><dd class="type-small">{v ?? <span class="pending">To confirm: years of this project</span>}</dd></div>
+          <div class="meta-item"><dt class="type-label">{k}</dt><dd class="type-small">{v}</dd></div>
         ))}
       </dl>
 
