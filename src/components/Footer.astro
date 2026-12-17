@@ -25,11 +25,40 @@ const entities = [...site.email].map((c) => `&#${c.charCodeAt(0)};`).join('');
   </ul>
   <div class="small-print type-small">
     <p>© {year} {site.name}</p>
-    <p>Designed and built by me</p>
+    <div class="small-print__end">
+      <p>Designed and built by me</p>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Dark mode" aria-pressed="false" hidden>
+        <Icon name="moon" size={16} class="theme-toggle__moon" />
+        <Icon name="sun" size={16} class="theme-toggle__sun" />
+      </button>
+    </div>
   </div>
 </footer>
 
 <script>
+  // Light/dark toggle. Starts from whatever is showing (OS setting or a saved pick),
+  // flips it, and remembers the pick. The icon shows the mode you'd switch to.
+  const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  if (toggle) {
+    const root = document.documentElement;
+    const osDark = matchMedia('(prefers-color-scheme: dark)');
+    const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : osDark.matches);
+    const sync = () => {
+      const dark = isDark();
+      toggle.setAttribute('aria-pressed', String(dark));
+      toggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    };
+    toggle.hidden = false;
+    sync();
+    osDark.addEventListener('change', sync);
+    toggle.addEventListener('click', () => {
+      const next = isDark() ? 'light' : 'dark';
+      root.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch {}
+      sync();
+    });
+  }
+
   const btn = document.querySelector<HTMLButtonElement>('[data-copy-email]');
   const live = document.querySelector<HTMLElement>('[data-copy-email-status]');
   let timer: number | undefined;
@@ -109,5 +138,27 @@ const entities = [...site.email].map((c) => `&#${c.charCodeAt(0)};`).join('');
     color: var(--color-text-tertiary);
   }
   .small-print p { margin: 0; }
+  .small-print__end { display: flex; align-items: center; gap: var(--gap-md); }
+  /* Small and quiet: tertiary ink at rest, primary on hover. 32px hit area around a 16px icon. */
+  .theme-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    margin: -8px -8px -8px 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-full);
+    background: none;
+    color: var(--color-text-tertiary);
+    cursor: pointer;
+    transition: color 200ms ease-out, background-color 200ms ease-out;
+  }
+  .theme-toggle[hidden] { display: none; }
+  .theme-toggle:hover { color: var(--color-text-primary); background: var(--color-bg-hover); }
+  .theme-toggle :global(svg) { grid-area: 1 / 1; }
+  .theme-toggle :global(.theme-toggle__sun) { display: none; }
+  .theme-toggle[aria-pressed='true'] :global(.theme-toggle__sun) { display: block; }
+  .theme-toggle[aria-pressed='true'] :global(.theme-toggle__moon) { display: none; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 </style>

@@ -1,12 +1,14 @@
 ---
 // Lucide icons (ISC), same set as the Figma "Icons · Lucide" board.
 // Stroke follows --icon-color / --icon-stroke-width, or currentColor by default.
-interface Props { name: 'arrow-right' | 'arrow-left' | 'circle-check'; size?: number; class?: string }
+interface Props { name: 'arrow-right' | 'arrow-left' | 'circle-check' | 'sun' | 'moon'; size?: number; class?: string }
 const { name, size = 20, class: cls } = Astro.props;
 const paths: Record<Props['name'], string> = {
   'arrow-right': '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
   'arrow-left': '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
   'circle-check': '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+  moon: '<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>',
 };
 ---
 <svg class={cls} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
