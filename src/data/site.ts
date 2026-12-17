@@ -4,12 +4,12 @@
 
 export const site = {
   name: 'Vaughn Aldredge',
-  // PLACEHOLDER: Vaughn hasn't picked the public address yet. Change it here only.
-  email: 'hello@aldredge.io',
+  // Vaughn's public address (17 Dec 2026). The footer obfuscates it in the HTML source.
+  email: 'vaughna@gmail.com',
   links: {
-    // Hidden from the footer until Vaughn supplies the résumé file and LinkedIn URL (null = not shown).
-    resume: null as string | null,
-    linkedin: null as string | null,
+    // null hides a link. The résumé is the web copy (no phone number) of Vaughn's Figma export.
+    resume: '/vaughn-aldredge-resume.pdf' as string | null,
+    linkedin: 'https://www.linkedin.com/in/vaughnaldredge/' as string | null,
     github: 'https://github.com/vaughnziepdx',
   },
 };

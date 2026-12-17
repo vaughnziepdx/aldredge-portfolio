@@ -4,16 +4,20 @@
 import { site } from '../data/site';
 import Icon from './Icon.astro';
 const year = new Date().getFullYear();
+// Light scraper protection: the address never appears as plain text in the HTML.
+// The button carries it base64-encoded; the no-JS fallback text is HTML entities.
+const encoded = Buffer.from(site.email).toString('base64');
+const entities = [...site.email].map((c) => `&#${c.charCodeAt(0)};`).join('');
 ---
 <footer class="footer" id="contact">
   <ul class="links type-nav">
-    {site.links.resume && <li><a href={site.links.resume}>Résumé</a></li>}
+    {site.links.resume && <li><a href={site.links.resume} target="_blank" rel="noopener">Résumé <span class="sr-only">(PDF, opens in a new tab)</span></a></li>}
     {site.links.linkedin && <li><a href={site.links.linkedin} rel="me">LinkedIn</a></li>}
     <li><a href={site.links.github} rel="me">GitHub</a></li>
     <li class="email">
-      <button type="button" class="copy-email" data-copy-email={site.email} data-state="idle"
-        aria-label={`Copy email address ${site.email}`}>
-        <span class="copy-email__idle">Email <span class="copy-email__address" data-address>{site.email}</span></span>
+      <button type="button" class="copy-email" data-copy-email={encoded} data-state="idle"
+        aria-label="Copy email address">
+        <span class="copy-email__idle">Email <span class="copy-email__address" data-address set:html={entities} /></span>
         <span class="copy-email__done" aria-hidden="true"><Icon name="circle-check" size={20} /> Copied!</span>
       </button>
       <span class="sr-only" aria-live="polite" data-copy-email-status></span>
@@ -30,7 +34,7 @@ const year = new Date().getFullYear();
   const live = document.querySelector<HTMLElement>('[data-copy-email-status]');
   let timer: number | undefined;
   btn?.addEventListener('click', async () => {
-    const address = btn.dataset.copyEmail!;
+    const address = atob(btn.dataset.copyEmail!);
     try {
       if (!navigator.clipboard) throw new Error('no clipboard');
       await navigator.clipboard.writeText(address);
