@@ -1,5 +1,7 @@
 // Site-wide content for the homepage lists, header and footer.
 // Order and labels follow knowledge/claude/decisions.md (30 Nov 2026).
+// Amazon checkout came off the projects list 17 Dec 2026 (Vaughn): too old to sit with the main pieces;
+// it lives as one line on the About page and stays his interview backup.
 // A row with no `href` renders as a plain row: no link, no hover action.
 
 export const site = {
@@ -45,13 +47,6 @@ export const projects: Project[] = [
       'Realtors didn’t trust our AI home valuations. Showing what drives the value, and letting them change it, cut low-accuracy ratings from 50% to 33%.',
     tags: ['AI product', 'Experiment'],
     href: '/plunk-trust',
-  },
-  {
-    title: 'Amazon single-page checkout',
-    meta: 'E-commerce · 1999',
-    summary:
-      'Checkout was seven pages. Our design manager and I sketched one page instead; I designed it, and the A/B test lifted sales 2.5%.',
-    tags: ['E-commerce', 'A/B test'],
   },
 ];
 

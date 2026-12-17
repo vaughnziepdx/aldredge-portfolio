@@ -30,7 +30,7 @@ const meta = [
   ['Timeline', null],
   ['Company', 'Plunk, a real estate data startup (2019 to 2023)'],
 ];
-const next = { ...projects[2], tags: ['A/B test'] };
+const next = projects[0];
 ---
 <SiteLayout
   title="Driving adoption with trust · Plunk · Vaughn Aldredge"
@@ -148,7 +148,7 @@ const next = { ...projects[2], tags: ['A/B test'] };
 
       <nav class="next" aria-labelledby="next-label">
         <h2 id="next-label" class="type-label next__label">Next project</h2>
-        <ol class="next__list"><ProjectRow project={next} index={3} size="compact" /></ol>
+        <ol class="next__list"><ProjectRow project={next} index={1} size="compact" /></ol>
       </nav>
     </article>
   </div>
