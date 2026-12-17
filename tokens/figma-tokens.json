@@ -85,7 +85,7 @@
     "body":        { "figma": "Body/Default",     "font": "font/sans",  "size": "type/size/body",       "weight": 400, "lineHeight": 1.65, "tracking": "0em" },
     "small":       { "figma": "Body/Small",       "font": "font/sans",  "size": "type/size/small",      "weight": 400, "lineHeight": 1.5,  "tracking": "0em" },
     "nav":         { "figma": "UI/Nav",           "font": "font/sans",  "size": "type/size/small",      "weight": 500, "lineHeight": 1.4,  "tracking": "0em" },
-    "wordmark":    { "figma": "UI/Wordmark",      "font": "font/sans",  "size": "type/size/h3",         "weight": 700, "lineHeight": 1.2,  "tracking": "-0.03em" },
+    "wordmark":    { "figma": "UI/Wordmark",      "font": "font/sans",  "size": "type/size/h3",         "weight": 500, "lineHeight": 1.2,  "tracking": "-0.03em" },
     "label":       { "figma": "Label/Mono",       "font": "font/mono",  "size": "type/size/label",      "weight": 500, "lineHeight": 1.5,  "tracking": "0.08em", "uppercase": true },
     "label-index": { "figma": "Label/Mono index", "font": "font/mono",  "size": "type/size/small",      "weight": 400, "lineHeight": 1.5,  "tracking": "0em" }
   },

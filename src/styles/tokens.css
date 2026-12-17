@@ -468,7 +468,7 @@
 @utility type-wordmark { /* UI/Wordmark */
   font-family: var(--font-sans);
   font-size: var(--type-size-h3);
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.03em;
 }
