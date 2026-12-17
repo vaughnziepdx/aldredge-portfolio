@@ -80,7 +80,7 @@ const next = projects[0];
         <h3 class="type-h3">Digging into the data</h3>
         <p>We ran a survey asking users to rate the accuracy of our valuation. The answer matched what the industry sees: close to half said it was “Not accurate at all” or “Slightly accurate.”</p>
         <Figure caption="The in-app survey: “How accurate do you find Plunk’s Home Value for this home?”" placeholder={false}><img src="/plunk/survey.webp" alt="A phone screen with the survey question and five answers, from not accurate at all to extremely accurate" width="412" height="893" loading="lazy" decoding="async" class="shadow img--phone" /></Figure>
-        <Figure caption="Before: how users rated our valuation. 18% not accurate at all, 31% slightly, 39% moderately, 8% very, 4% extremely." placeholder={false}><img src="/plunk/accuracy-before.webp" alt="Stacked bar of accuracy ratings before the new features" width="1280" height="248" loading="lazy" decoding="async" class="chart" /></Figure>
+        <Figure caption="Before: how users rated our valuation. 18% not accurate at all, 31% slightly, 39% moderately, 8% very, 4% extremely." placeholder={false}><img src="/plunk/accuracy-before.webp" alt="Stacked bar of accuracy ratings before the new features" width="1280" height="248" loading="lazy" decoding="async" class="chart chart--light" /><img src="/plunk/accuracy-before-dark.webp" alt="" width="1280" height="248" loading="lazy" decoding="async" class="chart chart--dark" /></Figure>
 
         <h3 class="type-h3">What competitors did</h3>
         <p>Zillow, Redfin and the other big portals all answered the trust problem the same way: a link to a pop-up or a page explaining their valuation method. In my own testing, that didn’t resonate with users or build trust.</p>
@@ -126,7 +126,7 @@ const next = projects[0];
         <h2 class="type-h2">Outcome</h2>
         <p>Trust moved, and so did sales.</p>
         <figure class="evidence">
-          <img src="/plunk/accuracy-before-after.webp" alt="Stacked bars of accuracy ratings before and after the new features. Not or slightly accurate fell from 49% to 33%; very or extremely accurate rose from 12% to 19%." width="1280" height="404" loading="lazy" decoding="async" class="chart" />
+          <img src="/plunk/accuracy-before-after.webp" alt="Stacked bars of accuracy ratings before and after the new features. Not or slightly accurate fell from 49% to 33%; very or extremely accurate rose from 12% to 19%." width="1280" height="404" loading="lazy" decoding="async" class="chart chart--light" /><img src="/plunk/accuracy-before-after-dark.webp" alt="" width="1280" height="404" loading="lazy" decoding="async" class="chart chart--dark" />
           <figcaption class="type-small">From our product manager’s launch report. “After” counts people who used Value Drivers. <span class="pending">To confirm: how many people answered, and over what period</span></figcaption>
         </figure>
         <ol class="steps">
@@ -303,12 +303,15 @@ const next = projects[0];
     .reading :global(img.shadow) { --shadow-scale: .25; }
   }
 
-  /* The accuracy charts have dark label text on a transparent background. In dark mode
-     they sit on a light panel so the labels stay readable. */
+  /* The accuracy charts have dark label text. Dark mode swaps in a variant with the labels,
+     legend and divider recolored to light ink (bars untouched); generated from Vaughn's PNGs. */
+  .reading :global(img.chart--dark) { display: none; }
   @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme="light"])) .reading :global(img.chart) { background: var(--color-stone-100); padding: var(--space-16); border-radius: var(--radius-md); }
+    :global(:root:not([data-theme="light"])) .reading :global(img.chart--light) { display: none; }
+    :global(:root:not([data-theme="light"])) .reading :global(img.chart--dark) { display: block; }
   }
-  :global([data-theme="dark"]) .reading :global(img.chart) { background: var(--color-stone-100); padding: var(--space-16); border-radius: var(--radius-md); }
+  :global([data-theme="dark"]) .reading :global(img.chart--light) { display: none; }
+  :global([data-theme="dark"]) .reading :global(img.chart--dark) { display: block; }
 
   /* Gaps only Vaughn can fill. Visible on purpose; remove before launch. */
   .pending {
