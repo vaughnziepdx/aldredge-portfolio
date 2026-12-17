@@ -1,14 +1,15 @@
 ---
 // Figma: Button. Primary = inverse fill, label and arrow spread apart.
 // Hover: fill darkens, lifts 2px, arrow slides 3px. 300ms ease-out-expo. Reduced motion: color only.
-interface Props { href: string; variant?: 'primary' | 'secondary'; arrow?: boolean; class?: string }
-const { href, variant = 'primary', arrow = true, class: cls } = Astro.props;
+interface Props { href: string; variant?: 'primary' | 'secondary'; arrow?: boolean; external?: boolean; class?: string }
+const { href, variant = 'primary', arrow = true, external = false, class: cls } = Astro.props;
 ---
-<a href={href} class:list={['btn', `btn--${variant}`, 'type-nav', cls]}>
-  <span><slot /></span>
+<a href={href} class:list={['btn', `btn--${variant}`, 'type-nav', cls]} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>
+  <span><slot />{external && <span class="sr-only"> (opens in a new tab)</span>}</span>
   {arrow && <span class="btn__arrow" aria-hidden="true">→</span>}
 </a>
 <style>
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .btn {
     --ease-out-expo: cubic-bezier(.16, 1, .3, 1);
     display: inline-flex;
