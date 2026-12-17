@@ -6,7 +6,8 @@
 //  - no "most accurate on the market" or competitor comparison until the test can be shown
 //  - no named realtor quotes (permission or anonymize first); no ™ marks (ownership unconfirmed)
 //  - the five ideas and their test results are merged into one list
-// Images: exported from that Figma frame on 17 Dec (public/plunk/*.webp); the realtor quotes are already anonymized there.
+// Images: Vaughn's transparent originals from his local img/ folder (public/plunk/*.webp);
+// the before/after accuracy chart is the one Figma export (no original in img/); the realtor quotes are already anonymized there.
 // Dashed "To confirm" chips and "Image to come" boxes are gaps only Vaughn can fill. Remove before launch.
 import SiteLayout from '../layouts/SiteLayout.astro';
 import Tag from '../components/Tag.astro';
@@ -37,7 +38,7 @@ const next = projects[0];
   description="Realtors didn’t trust online home valuations, ours included. I tested five ways to change that. Showing what drives the number, and letting people change it, cut low-accuracy ratings from 50% to 33%."
   current="Projects"
 >
-  <div class="hero"><img src="/plunk/hero.webp" alt="Plunk’s Value Drivers, Home Ticker and Refine Home Value screens" width="2128" height="938" decoding="async" class="hero__img" /></div>
+  <div class="hero"><img src="/plunk/hero.webp" alt="Plunk’s Value Drivers, Home Ticker and Refine Home Value screens" width="2048" height="847" decoding="async" class="hero__img" /></div>
 
   <div class="layout">
     <aside class="aside"><SideNav items={sections} /></aside>
@@ -78,35 +79,35 @@ const next = projects[0];
 
         <h3 class="type-h3">Digging into the data</h3>
         <p>We ran a survey asking users to rate the accuracy of our valuation. The answer matched what the industry sees: close to half said it was “Not accurate at all” or “Slightly accurate.”</p>
-        <Figure caption="The in-app survey: “How accurate do you find Plunk’s Home Value for this home?”" placeholder={false}><img src="/plunk/survey.webp" alt="A phone screen with the survey question and five answers, from not accurate at all to extremely accurate" width="412" height="810" loading="lazy" decoding="async" class="img--phone" /></Figure>
-        <Figure caption="Before: how users rated our valuation. 18% not accurate at all, 31% slightly, 39% moderately, 8% very, 4% extremely." placeholder={false}><img src="/plunk/accuracy-before.webp" alt="Stacked bar of accuracy ratings before the new features" width="1024" height="198" loading="lazy" decoding="async" /></Figure>
+        <Figure caption="The in-app survey: “How accurate do you find Plunk’s Home Value for this home?”" placeholder={false}><img src="/plunk/survey.webp" alt="A phone screen with the survey question and five answers, from not accurate at all to extremely accurate" width="412" height="893" loading="lazy" decoding="async" class="img--phone" /></Figure>
+        <Figure caption="Before: how users rated our valuation. 18% not accurate at all, 31% slightly, 39% moderately, 8% very, 4% extremely." placeholder={false}><img src="/plunk/accuracy-before.webp" alt="Stacked bar of accuracy ratings before the new features" width="1280" height="248" loading="lazy" decoding="async" /></Figure>
 
         <h3 class="type-h3">What competitors did</h3>
         <p>Zillow, Redfin and the other big portals all answered the trust problem the same way: a link to a pop-up or a page explaining their valuation method. In my own testing, that didn’t resonate with users or build trust.</p>
-        <Figure caption="Competitors’ methodology links and pop-ups." placeholder={false}><img src="/plunk/methodology.webp" alt="Three competitor home pages with their valuation methodology links circled" width="1360" height="476" loading="lazy" decoding="async" /></Figure>
+        <Figure caption="Competitors’ methodology links and pop-ups." placeholder={false}><img src="/plunk/methodology.webp" alt="Three competitor home pages with their valuation methodology links circled" width="1280" height="385" loading="lazy" decoding="async" /></Figure>
 
         <h3 class="type-h3">What users told us</h3>
         <p>When I talked with realtors and homeowners about online valuations, opinions varied widely, but a few themes kept coming up.</p>
-        <figure class="img-only"><img src="/plunk/quote-realtor-01.webp" alt="A realtor’s quote: three nearby homes sold in the last two weeks and Zestimate doesn’t move, so for a month they have to explain to clients why that number is out of date and wrong." width="1286" height="895" loading="lazy" decoding="async" /></figure>
-        <figure class="img-only img-only--narrow"><img src="/plunk/zoom-realtor.webp" alt="A remote interview with a realtor, whose face is blurred" width="678" height="480" loading="lazy" decoding="async" /></figure>
-        <figure class="img-only"><img src="/plunk/quote-realtor-02.webp" alt="A South Carolina real estate agent’s quote: clients think Zillow’s estimate is as off as they do, until it says something they want to hear, and then they argue with it." width="1280" height="1410" loading="lazy" decoding="async" /></figure>
+        <figure class="img-only"><img src="/plunk/quote-realtor-01.webp" alt="A realtor’s quote: three nearby homes sold in the last two weeks and Zestimate doesn’t move, so for a month they have to explain to clients why that number is out of date and wrong." width="1280" height="891" loading="lazy" decoding="async" /></figure>
+        <figure class="img-only img-only--narrow"><img src="/plunk/zoom-realtor.webp" alt="A remote interview with a realtor, whose face is blurred" width="680" height="482" loading="lazy" decoding="async" /></figure>
+        <figure class="img-only"><img src="/plunk/quote-realtor-02.webp" alt="A South Carolina real estate agent’s quote: clients think Zillow’s estimate is as off as they do, until it says something they want to hear, and then they argue with it." width="1280" height="1411" loading="lazy" decoding="async" /></figure>
         <p class="hypothesis"><span>Hypothesis:</span> I believed that if people could see what drives a valuation and change it themselves, they would trust it more, and that trust would drive adoption.</p>
       </section>
 
       <section id="process" data-spy="process" class="section">
         <h2 class="type-h2">Process</h2>
         <p>As the themes emerged, I brought our cross-functional team into a series of Lean UX workshops. We aligned on personas, clarified the problems and mapped outcomes, with engineering, data and product in the room early so constraints surfaced and the ideas had shared owners.</p>
-        <Figure caption="Mapping assumptions with the team in a remote workshop." placeholder={false}><img src="/plunk/assumptions.webp" alt="A video call with six team members in the workshop" width="1360" height="798" loading="lazy" decoding="async" /></Figure>
+        <Figure caption="Mapping assumptions with the team in a remote workshop." placeholder={false}><img src="/plunk/assumptions.webp" alt="A video call with six team members in the workshop" width="1260" height="696" loading="lazy" decoding="async" /></Figure>
         <p>I built clickable prototypes of the five strongest ideas and walked dozens of users through them, asking one thing: did this change how much they trusted the number?</p>
         <Figure caption="A remote test session with a realtor." height={300} />
 
         <h3 class="type-h3">Five ideas, tested</h3>
         <ol class="ideas">
           <li class="idea"><img src="/plunk/sticky-1.webp" alt="Workshop sticky note: idea 1" width="360" height="322" loading="lazy" decoding="async" class="idea__note" /><div class="idea__body"><h4 class="type-h3">A live home value ticker.</h4><p class="type-body">The value moving up or down in real time. It didn’t raise trust, but reactions were overwhelmingly positive and nearly everyone asked “When can I buy this?” That was a demand signal worth shipping for.</p></div></li>
-          <li class="idea"><img src="/plunk/sticky-2.webp" alt="Workshop sticky note: idea 2" width="360" height="318" loading="lazy" decoding="async" class="idea__note" /><div class="idea__body"><h4 class="type-h3">Explaining our method.</h4><p class="type-body">The industry’s standard answer, and the cheapest to build. Little to no effect: most people weren’t interested, and it didn’t change how much they trusted the number.</p></div></li>
-          <li class="idea"><img src="/plunk/sticky-3.webp" alt="Workshop sticky note: idea 3" width="360" height="318" loading="lazy" decoding="async" class="idea__note" /><div class="idea__body"><h4 class="type-h3">Value drivers.</h4><p class="type-body">A list of the home details that push a valuation up or down. It raised trust the most and sparked real purchase interest. People wanted more detail on each driver.</p></div></li>
-          <li class="idea"><img src="/plunk/sticky-4.webp" alt="Workshop sticky note: idea 4" width="360" height="312" loading="lazy" decoding="async" class="idea__note" /><div class="idea__body"><h4 class="type-h3">Editing home details.</h4><p class="type-body">Change the details and see the value update. People clearly trusted the number more when they could correct it, and many asked when it would launch.</p></div></li>
-          <li class="idea"><img src="/plunk/sticky-5.webp" alt="Workshop sticky note: idea 5" width="360" height="340" loading="lazy" decoding="async" class="idea__note" /><div class="idea__body"><h4 class="type-h3">Inspection photos and data.</h4><p class="type-body">Photos and records from certified inspectors. Surprisingly little effect: people showed little interest, and it didn’t move trust.</p></div></li>
+          <li class="idea"><img src="/plunk/sticky-2.webp" alt="Workshop sticky note: idea 2" width="360" height="319" loading="lazy" decoding="async" class="idea__note" /><div class="idea__body"><h4 class="type-h3">Explaining our method.</h4><p class="type-body">The industry’s standard answer, and the cheapest to build. Little to no effect: most people weren’t interested, and it didn’t change how much they trusted the number.</p></div></li>
+          <li class="idea"><img src="/plunk/sticky-3.webp" alt="Workshop sticky note: idea 3" width="360" height="319" loading="lazy" decoding="async" class="idea__note" /><div class="idea__body"><h4 class="type-h3">Value drivers.</h4><p class="type-body">A list of the home details that push a valuation up or down. It raised trust the most and sparked real purchase interest. People wanted more detail on each driver.</p></div></li>
+          <li class="idea"><img src="/plunk/sticky-4.webp" alt="Workshop sticky note: idea 4" width="360" height="311" loading="lazy" decoding="async" class="idea__note" /><div class="idea__body"><h4 class="type-h3">Editing home details.</h4><p class="type-body">Change the details and see the value update. People clearly trusted the number more when they could correct it, and many asked when it would launch.</p></div></li>
+          <li class="idea"><img src="/plunk/sticky-5.webp" alt="Workshop sticky note: idea 5" width="360" height="339" loading="lazy" decoding="async" class="idea__note" /><div class="idea__body"><h4 class="type-h3">Inspection photos and data.</h4><p class="type-body">Photos and records from certified inspectors. Surprisingly little effect: people showed little interest, and it didn’t move trust.</p></div></li>
         </ol>
         <p>Two of five failed, including the one every competitor relied on. Visibility and control worked.</p>
 
