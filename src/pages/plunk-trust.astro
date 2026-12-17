@@ -6,6 +6,7 @@
 //  - no "most accurate on the market" or competitor comparison until the test can be shown
 //  - no named realtor quotes (permission or anonymize first); no ™ marks (ownership unconfirmed)
 //  - the five ideas and their test results are merged into one list
+// Images: exported from that Figma frame on 17 Dec (public/plunk/*.webp); the realtor quotes are already anonymized there.
 // Dashed "To confirm" chips and "Image to come" boxes are gaps only Vaughn can fill. Remove before launch.
 import SiteLayout from '../layouts/SiteLayout.astro';
 import Tag from '../components/Tag.astro';
@@ -13,7 +14,6 @@ import ProjectRow from '../components/ProjectRow.astro';
 import SideNav from '../components/reading/SideNav.astro';
 import Step from '../components/reading/Step.astro';
 import Figure from '../components/reading/Figure.astro';
-import RangeBars from '../components/reading/RangeBars.astro';
 import { projects } from '../data/site';
 
 const sections = [
@@ -37,7 +37,7 @@ const next = { ...projects[2], tags: ['A/B test'] };
   description="Realtors didn’t trust online home valuations, ours included. I tested five ways to change that. Showing what drives the number, and letting people change it, cut low-accuracy ratings from 50% to 33%."
   current="Projects"
 >
-  <div class="hero" aria-hidden="true"><div class="hero__img"></div></div>
+  <div class="hero"><img src="/plunk/hero.webp" alt="Plunk’s Value Drivers, Home Ticker and Refine Home Value screens" width="2128" height="938" decoding="async" class="hero__img" /></div>
 
   <div class="layout">
     <aside class="aside"><SideNav items={sections} /></aside>
@@ -78,35 +78,35 @@ const next = { ...projects[2], tags: ['A/B test'] };
 
         <h3 class="type-h3">Digging into the data</h3>
         <p>We ran a survey asking users to rate the accuracy of our valuation. The answer matched what the industry sees: close to half said it was “Not accurate at all” or “Slightly accurate.”</p>
-        <Figure caption="The in-app survey: “How accurate do you find Plunk’s Home Value for this home?”" height={408} />
+        <Figure caption="The in-app survey: “How accurate do you find Plunk’s Home Value for this home?”" placeholder={false}><img src="/plunk/survey.webp" alt="A phone screen with the survey question and five answers, from not accurate at all to extremely accurate" width="412" height="810" loading="lazy" decoding="async" class="img--phone" /></Figure>
+        <Figure caption="Before: how users rated our valuation. 18% not accurate at all, 31% slightly, 39% moderately, 8% very, 4% extremely." placeholder={false}><img src="/plunk/accuracy-before.webp" alt="Stacked bar of accuracy ratings before the new features" width="1024" height="198" loading="lazy" decoding="async" /></Figure>
 
         <h3 class="type-h3">What competitors did</h3>
         <p>Zillow, Redfin and the other big portals all answered the trust problem the same way: a link to a pop-up or a page explaining their valuation method. In my own testing, that didn’t resonate with users or build trust.</p>
-        <Figure caption="Competitors’ methodology links and pop-ups." height={240} />
+        <Figure caption="Competitors’ methodology links and pop-ups." placeholder={false}><img src="/plunk/methodology.webp" alt="Three competitor home pages with their valuation methodology links circled" width="1360" height="476" loading="lazy" decoding="async" /></Figure>
 
         <h3 class="type-h3">What users told us</h3>
         <p>When I talked with realtors and homeowners about online valuations, opinions varied widely, but a few themes kept coming up.</p>
-        <figure class="quote quote--placeholder">
-          <blockquote class="type-serif-quote">Quote to come: one realtor quote, anonymized or cleared with the person.</blockquote>
-          <figcaption class="type-small">Realtor, research interview</figcaption>
-        </figure>
+        <figure class="img-only"><img src="/plunk/quote-realtor-01.webp" alt="A realtor’s quote: three nearby homes sold in the last two weeks and Zestimate doesn’t move, so for a month they have to explain to clients why that number is out of date and wrong." width="1286" height="895" loading="lazy" decoding="async" /></figure>
+        <figure class="img-only img-only--narrow"><img src="/plunk/zoom-realtor.webp" alt="A remote interview with a realtor, whose face is blurred" width="678" height="480" loading="lazy" decoding="async" /></figure>
+        <figure class="img-only"><img src="/plunk/quote-realtor-02.webp" alt="A South Carolina real estate agent’s quote: clients think Zillow’s estimate is as off as they do, until it says something they want to hear, and then they argue with it." width="1280" height="1410" loading="lazy" decoding="async" /></figure>
         <p class="hypothesis"><span>Hypothesis:</span> I believed that if people could see what drives a valuation and change it themselves, they would trust it more, and that trust would drive adoption.</p>
       </section>
 
       <section id="process" data-spy="process" class="section">
         <h2 class="type-h2">Process</h2>
         <p>As the themes emerged, I brought our cross-functional team into a series of Lean UX workshops. We aligned on personas, clarified the problems and mapped outcomes, with engineering, data and product in the room early so constraints surfaced and the ideas had shared owners.</p>
-        <Figure caption="Assumptions mapped in the workshop." height={354} />
+        <Figure caption="Mapping assumptions with the team in a remote workshop." placeholder={false}><img src="/plunk/assumptions.webp" alt="A video call with six team members in the workshop" width="1360" height="798" loading="lazy" decoding="async" /></Figure>
         <p>I built clickable prototypes of the five strongest ideas and walked dozens of users through them, asking one thing: did this change how much they trusted the number?</p>
         <Figure caption="A remote test session with a realtor." height={300} />
 
         <h3 class="type-h3">Five ideas, tested</h3>
-        <ol class="steps">
-          <Step n={1} title="A live home value ticker.">The value moving up or down in real time. It didn’t raise trust, but reactions were overwhelmingly positive and nearly everyone asked “When can I buy this?” That was a demand signal worth shipping for.</Step>
-          <Step n={2} title="Explaining our method.">The industry’s standard answer, and the cheapest to build. Little to no effect: most people weren’t interested, and it didn’t change how much they trusted the number.</Step>
-          <Step n={3} title="Value drivers.">A list of the home details that push a valuation up or down. It raised trust the most and sparked real purchase interest. People wanted more detail on each driver.</Step>
-          <Step n={4} title="Editing home details.">Change the details and see the value update. People clearly trusted the number more when they could correct it, and many asked when it would launch.</Step>
-          <Step n={5} title="Inspection photos and data.">Photos and records from certified inspectors. Surprisingly little effect: people showed little interest, and it didn’t move trust.</Step>
+        <ol class="ideas">
+          <li class="idea"><img src="/plunk/sticky-1.webp" alt="Workshop sticky note: idea 1" width="360" height="322" loading="lazy" decoding="async" class="idea__note" /><div class="idea__body"><h4 class="type-h3">A live home value ticker.</h4><p class="type-body">The value moving up or down in real time. It didn’t raise trust, but reactions were overwhelmingly positive and nearly everyone asked “When can I buy this?” That was a demand signal worth shipping for.</p></div></li>
+          <li class="idea"><img src="/plunk/sticky-2.webp" alt="Workshop sticky note: idea 2" width="360" height="318" loading="lazy" decoding="async" class="idea__note" /><div class="idea__body"><h4 class="type-h3">Explaining our method.</h4><p class="type-body">The industry’s standard answer, and the cheapest to build. Little to no effect: most people weren’t interested, and it didn’t change how much they trusted the number.</p></div></li>
+          <li class="idea"><img src="/plunk/sticky-3.webp" alt="Workshop sticky note: idea 3" width="360" height="318" loading="lazy" decoding="async" class="idea__note" /><div class="idea__body"><h4 class="type-h3">Value drivers.</h4><p class="type-body">A list of the home details that push a valuation up or down. It raised trust the most and sparked real purchase interest. People wanted more detail on each driver.</p></div></li>
+          <li class="idea"><img src="/plunk/sticky-4.webp" alt="Workshop sticky note: idea 4" width="360" height="312" loading="lazy" decoding="async" class="idea__note" /><div class="idea__body"><h4 class="type-h3">Editing home details.</h4><p class="type-body">Change the details and see the value update. People clearly trusted the number more when they could correct it, and many asked when it would launch.</p></div></li>
+          <li class="idea"><img src="/plunk/sticky-5.webp" alt="Workshop sticky note: idea 5" width="360" height="340" loading="lazy" decoding="async" class="idea__note" /><div class="idea__body"><h4 class="type-h3">Inspection photos and data.</h4><p class="type-body">Photos and records from certified inspectors. Surprisingly little effect: people showed little interest, and it didn’t move trust.</p></div></li>
         </ol>
         <p>Two of five failed, including the one every competitor relied on. Visibility and control worked.</p>
 
@@ -125,18 +125,7 @@ const next = { ...projects[2], tags: ['A/B test'] };
         <h2 class="type-h2">Outcome</h2>
         <p>Trust moved, and so did sales.</p>
         <figure class="evidence">
-          <RangeBars
-            kind="bar" max={100}
-            title="Rating our valuation low"
-            question="Share of users who rated it “Not accurate at all” or “Slightly accurate.”"
-            rows={[{ label: 'Before', to: 50, value: '50%' }, { label: 'After', to: 33, value: '33%' }]}
-          ><b>Down by a third.</b></RangeBars>
-          <RangeBars
-            kind="bar" max={100}
-            title="Rating our valuation high"
-            question="Share of users who gave the top accuracy ratings."
-            rows={[{ label: 'Before', to: 12, value: '12%' }, { label: 'After', to: 19, value: '19%' }]}
-          ><b>Up from 12% to 19%.</b></RangeBars>
+          <img src="/plunk/accuracy-before-after.webp" alt="Stacked bars of accuracy ratings before and after the new features. Not or slightly accurate fell from 49% to 33%; very or extremely accurate rose from 12% to 19%." width="1360" height="430" loading="lazy" decoding="async" />
           <figcaption class="type-small">From our product manager’s launch report. “After” counts people who used Value Drivers. <span class="pending">To confirm: how many people answered, and over what period</span></figcaption>
         </figure>
         <ol class="steps">
@@ -271,6 +260,26 @@ const next = { ...projects[2], tags: ['A/B test'] };
   .next { display: flex; flex-direction: column; gap: 12px; padding-top: var(--space-64); }
   .next__label { color: var(--color-text-tertiary); }
   .next__list { margin: 0; padding: 0; border-top: 1px solid var(--project-row-divider); }
+
+  .hero__img { display: block; width: 100%; height: auto; aspect-ratio: auto; background: none; }
+  img { max-width: 100%; height: auto; display: block; }
+  .reading :global(.figure img) { width: 100%; height: auto; }
+  .reading :global(.figure .img--phone) { width: 206px; margin-inline: auto; }
+  .img-only { margin: 0; }
+  .img-only img { width: 100%; }
+  .img-only--narrow img { width: min(340px, 100%); margin-inline: auto; }
+  .evidence > img { width: 100%; }
+
+  .ideas { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--space-32); }
+  .idea { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 20px; align-items: start; }
+  .idea__note { width: 180px; }
+  .idea__body { display: flex; flex-direction: column; gap: 8px; }
+  .idea__body h4 { margin: 0; }
+  .idea__body p { color: var(--color-text-secondary); }
+  @media (max-width: 520px) {
+    .idea { grid-template-columns: 96px minmax(0, 1fr); gap: 16px; }
+    .idea__note { width: 96px; }
+  }
 
   /* Gaps only Vaughn can fill. Visible on purpose; remove before launch. */
   .pending {
