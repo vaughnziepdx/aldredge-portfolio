@@ -70,7 +70,7 @@ export const moreWork: Project[] = [
 export const smallBuilds: Project[] = [
   {
     title: 'Report stress test',
-    summary: 'AI roles, each with one job, that test an expert report the way opposing counsel would.',
+    summary: 'An AI that reads an expert witness report the way opposing counsel will, ranks its weakest points and says how to fix each. Built from a working expert’s knowledge.',
     tags: ['AI tool'],
   },
   {
