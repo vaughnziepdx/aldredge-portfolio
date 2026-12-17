@@ -14,7 +14,7 @@ export const site = {
     linkedin: 'https://www.linkedin.com/in/vaughnaldredge/' as string | null,
     github: 'https://github.com/vaughnziepdx',
     // "Let's talk" buttons open Vaughn's Cal.com booking page (17 Dec 2026). Email stays everywhere else.
-    booking: 'https://cal.com/vaughn-aldredge-ht1azv/30min',
+    booking: 'https://cal.com/vaughn-aldredge/30min',
   },
 };
 
