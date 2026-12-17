@@ -19,7 +19,6 @@ export const site = {
 export const nav = [
   { label: 'Projects', href: '/#projects' },
   { label: 'About', href: '/about' },
-  { label: 'Contact', href: '#contact' },
 ];
 
 export interface Project {

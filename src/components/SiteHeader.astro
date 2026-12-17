@@ -1,7 +1,8 @@
 ---
-// Figma: Site header. Wordmark left, four links right. Static on scroll (no sticky bar).
+// Figma: Site header. Wordmark left, links right, then the copy-email button (17 Dec: replaced Contact). Static on scroll (no sticky bar).
 // Nav link hover draws a 1px underline left to right (350ms ease-out-expo); current page keeps it in accent.
 import { nav, site } from '../data/site';
+import CopyEmail from './CopyEmail.astro';
 interface Props { current?: string }
 const { current } = Astro.props;
 ---
@@ -16,6 +17,7 @@ const { current } = Astro.props;
           </a>
         </li>
       ))}
+      <li class="type-nav"><CopyEmail variant="nav" /></li>
     </ul>
   </nav>
 </header>
@@ -31,7 +33,7 @@ const { current } = Astro.props;
     padding: var(--inset-lg) var(--layout-gutter);
   }
   .wordmark { text-decoration: none; color: var(--color-text-primary); }
-  .links { display: flex; flex-wrap: wrap; gap: var(--gap-sm) var(--gap-lg); list-style: none; margin: 0; padding: 0; }
+  .links { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--gap-sm) var(--gap-lg); list-style: none; margin: 0; padding: 0; }
   .nav-link {
     --ease-out-expo: cubic-bezier(.16, 1, .3, 1);
     position: relative;
