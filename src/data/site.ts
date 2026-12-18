@@ -57,9 +57,10 @@ export const moreWork: Project[] = [
     tags: ['AI product'],
   },
   {
-    title: 'HERE pipelines UI',
-    summary: 'A web interface for data engineers building mapping software, on a 13-product location platform.',
+    title: 'HERE pipelines',
+    summary: 'Engineers said they’d never use a UI. I prototyped one instead of waiting six months for a study, and we were in beta before it reported.',
     tags: ['Platform'],
+    href: '/here',
   },
 ];
 

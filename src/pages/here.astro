@@ -1,0 +1,241 @@
+---
+// HERE short case study (18 Dec 2026). Copy: /mnt/project-files/case-studies/here/short-page-draft.md,
+// from Vaughn's interview the same day. Rules:
+//  - no customer names, no colleague names, no internal conflict (interview-notes.md lists what stays off)
+//  - streaming is an interview finding, not a prototype "flip"; tuning is the one flip
+//  - the API naming rule: "I pushed for", it didn't take at HERE
+//  - impact numbers from Vaughn's presentation, as of about 2022, cleared by an ex-engineer as public; no uptime figure
+// Screens: Figma renders of the presentation's pipelines slides (bT1zA8sAhmL5s1ZjNO7mAt) with the device
+// shadow baked in, so no .shadow class. Swap in Vaughn's originals when available.
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Tag from '../components/Tag.astro';
+import ProjectRow from '../components/ProjectRow.astro';
+import SideNav from '../components/reading/SideNav.astro';
+import Step from '../components/reading/Step.astro';
+import Figure from '../components/reading/Figure.astro';
+import { projects } from '../data/site';
+
+const sections = [
+  { id: 'summary', label: 'Summary' },
+  { id: 'problem', label: 'Problem' },
+  { id: 'bet', label: 'The bet' },
+  { id: 'prototypes', label: 'Prototypes' },
+  { id: 'naming', label: 'Naming' },
+  { id: 'outcome', label: 'Outcome' },
+  { id: 'reflection', label: 'Reflection' },
+];
+const meta = [
+  ['Role', 'Principal product designer'],
+  ['Team', 'Set design direction for a 12-person design team; more than 400 engineers on the platform'],
+  ['Timeline', 'Vision in late 2016, build in 2017 and 2018'],
+  ['Company', 'HERE Technologies, location data and mapping'],
+];
+const stats = [
+  ['4,000 to 5,000', 'batch pipeline runs a day'],
+  ['650', 'streams running every day'],
+  ['3 + China', 'AWS regions it ran in, plus China'],
+];
+const next = projects[0];
+---
+<SiteLayout
+  title="I didn’t wait six months for the research · HERE · Vaughn Aldredge"
+  description="I helped turn a slide deck into HERE’s Open Location Platform and designed its data pipelines product. Instead of waiting for a six-month study, I put clickable prototypes in front of engineers, and we had a beta running before the study reported."
+  current="Work"
+>
+  <div class="layout">
+    <aside class="aside"><SideNav items={sections} /></aside>
+
+    <article class="reading">
+      <header class="title-block" id="summary" data-spy="summary">
+        <p class="eyebrow type-label">Case study · HERE Technologies · 2016 to 2019</p>
+        <h1 class="title type-serif-title">I didn’t wait six months for the research</h1>
+        <p class="subtitle type-body-lg">
+          I helped turn a slide deck into HERE’s Open Location Platform and designed its data pipelines product. The plan was to wait for a six-month study of whether engineers needed a UI. I put clickable prototypes in front of them instead, and we had a beta running before the study reported.
+        </p>
+        <div class="tags"><Tag label="Platform" /><Tag label="Developer tools" /><Tag label="Prototyping" /></div>
+      </header>
+
+      <dl class="meta-grid">
+        {meta.map(([k, v]) => (
+          <div class="meta-item"><dt class="type-label">{k}</dt><dd class="type-small">{v}</dd></div>
+        ))}
+      </dl>
+
+      <section id="problem" data-spy="problem" class="section">
+        <h2 class="type-h2">The problem</h2>
+        <p>HERE was built from about 17 acquired companies. Customers used many of its location services, but one at a time. And to turn location data into production pipelines, they had to leave HERE and build somewhere else.</p>
+        <p>In late 2016 our head of product asked me to show what a single platform could look like: “something like AWS, but for location.” Those slides became the pitch for the Open Location Platform. More than 400 engineers went on to build it.</p>
+        <Figure caption="The vision deck: early slides and portal mockups for what became the Open Location Platform." height={360} />
+      </section>
+
+      <section id="bet" data-spy="bet" class="section">
+        <h2 class="type-h2">The bet</h2>
+        <p>The go-ahead reached design late, and we started about six months behind. The working assumption was that our users, data engineers, lived in APIs and the command line and had no use for a web UI. An outside firm was already testing the existing tools, with results due in six months.</p>
+      </section>
+
+      <section id="prototypes" data-spy="prototypes" class="section">
+        <h2 class="type-h2">What I did instead</h2>
+        <p>With my design manager’s backing, I built clickable prototypes of a pipelines UI and put them in front of the data engineers and scientists I could reach. That meant three rounds in Seattle, plus sessions in Chicago and Berlin, before the study had preliminary results.</p>
+        <Figure caption="The pipelines list: every batch and stream pipeline, its status and its last run." placeholder={false}><img src="/here/v1-list.webp" alt="The HERE pipelines list in a browser window, showing batch and stream pipelines with ready, scheduled, paused and running states" width="1080" height="870" loading="lazy" decoding="async" /></Figure>
+        <p>Engineers who opened with “I’d never use a UI” found uses for it mid-click:</p>
+        <ul class="uses">
+          <li>teaching new hires how the pipelines work</li>
+          <li>letting their product manager pull the weekly reports without asking them</li>
+          <li>showing non-technical colleagues what their job actually is (“Can I borrow this?”)</li>
+        </ul>
+        <p>The interviews also showed that almost every team was already experimenting with streaming on Spark or Flink, even though few had it in production. So the platform supported both batch and streaming, with streaming on Flink. Engineers nodded at that in the sessions: a supported product might help them make the case to their bosses.</p>
+
+        <h3 class="type-h3">The biggest flip: tuning</h3>
+        <p>Engineers insisted on keeping every tuning knob, because they often had to adjust clusters on the fly, sometimes daily, occasionally even hourly. Then they saw the system could adjust for load, errors and compute cost by itself. Suddenly the person who watched the clusters all day could do other work. We designed automatic tuning with manual control still in reach.</p>
+        <Figure caption="Pipeline details in V2: versions, logging and the settings engineers used to tune each run." placeholder={false}><img src="/here/v2-detail.webp" alt="A HERE pipeline detail page with version metadata, logging level and run history" width="1080" height="870" loading="lazy" decoding="async" /></Figure>
+      </section>
+
+      <section id="naming" data-spy="naming" class="section">
+        <h2 class="type-h2">Name things before you build screens</h2>
+        <p>The prototypes surfaced a quieter problem. The API’s names came years before any UI existed, and on a button they made no sense. They couldn’t be renamed, so I found interface words that stayed as close as possible.</p>
+        <p>I pushed for a rule that no new API gets named without design in the room. It didn’t take at HERE, but I’ve carried it to every team since. At kickoff I tell engineers this story and ask to be part of the API and CLI conversation. They’re usually glad to have a designer who cares about decisions that reach past the screen.</p>
+        <Figure caption="A pipeline’s details in V1. Labels had to stay close to the names engineers already knew from the API." placeholder={false}><img src="/here/v1-detail.webp" alt="A HERE pipeline detail page from the first release" width="1080" height="813" loading="lazy" decoding="async" /></Figure>
+      </section>
+
+      <section id="outcome" data-spy="outcome" class="section">
+        <h2 class="type-h2">Outcome</h2>
+        <p>Engineering built from the tested prototypes, and the first beta was running before the six-month study reported. The study had tested the old tools, so by then it couldn’t answer the questions we had. V1 and V2 shipped.</p>
+        <p>By 2022, four years after launch, the pipelines ran at scale. When we started, few teams had a stream in production.</p>
+        <dl class="stats">
+          {stats.map(([n, l]) => (
+            <div class="stat"><dt class="type-h2">{n}</dt><dd class="type-small">{l}</dd></div>
+          ))}
+        </dl>
+        <p>Pipelines is still part of HERE’s platform today.</p>
+      </section>
+
+      <section id="reflection" data-spy="reflection" class="section">
+        <h2 class="type-h2">What it taught me</h2>
+        <ol class="steps">
+          <Step n={1} title="A prototype is the fastest research instrument there is.">That was true in 2017 with Sketch and a few engineers down the hall. It’s more true now that I can build the real thing in days. Research didn’t go away; it moved inside the build loop.</Step>
+          <Step n={2} title="Automate the chores, keep the judgment.">Engineers gave up tuning the moment they trusted the system to do it, as long as they could still reach the controls. It’s the same line I draw in AI products today.</Step>
+          <Step n={3} title="Name things once, early.">Words chosen for an API end up on buttons. Designers belong in that conversation before the first endpoint ships.</Step>
+        </ol>
+      </section>
+
+      <nav class="next" aria-labelledby="next-label">
+        <h2 id="next-label" class="type-label next__label">Next project</h2>
+        <ol class="next__list"><ProjectRow project={next} index={1} size="compact" /></ol>
+      </nav>
+    </article>
+  </div>
+</SiteLayout>
+
+<script>
+  // Scroll-spy: the active section is the last one whose top has crossed the top third of the viewport.
+  const links = new Map<string, HTMLElement>();
+  document.querySelectorAll<HTMLElement>('[data-spy-link]').forEach((a) => links.set(a.dataset.spyLink!, a));
+  const sections = [...document.querySelectorAll<HTMLElement>('[data-spy]')];
+  const steps = [...document.querySelectorAll<HTMLElement>('[data-step]')];
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const line = innerHeight / 3;
+    let active = sections[0]?.dataset.spy;
+    for (const s of sections) if (s.getBoundingClientRect().top <= line) active = s.dataset.spy;
+    links.forEach((a, id) => (id === active ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    // A step is active while it spans the top third line.
+    for (const st of steps) {
+      const r = st.getBoundingClientRect();
+      st.toggleAttribute('data-active', r.top <= line && r.bottom > line);
+    }
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update);
+  update();
+</script>
+
+<style>
+  @media (min-width: 768px) { .reading { padding-top: var(--space-128) !important; } }
+
+  .layout { padding-inline: var(--layout-gutter); }
+  .aside { display: none; }
+  .reading {
+    max-width: var(--reading-width);
+    margin-inline: auto;
+    padding-top: var(--space-64);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-32);
+  }
+  @media (min-width: 1100px) {
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(var(--layout-sidenav-width), 1fr) minmax(0, var(--reading-width)) minmax(var(--layout-sidenav-width), 1fr);
+      column-gap: var(--space-32);
+      max-width: 1440px;
+      margin-inline: auto;
+    }
+    .aside { display: block; position: sticky; top: var(--space-96); align-self: start; margin-top: 200px; }
+    .reading { grid-column: 2; margin: 0; }
+  }
+
+  /* Prose defaults inside the reading column */
+  .reading :global(p) { margin: 0; }
+  .section > p, .principles { color: var(--color-text-secondary); }
+  .section strong, .principles strong { font-weight: 500; color: var(--color-text-primary); }
+  h2, h3 { margin: 0; }
+  section[id], header[id] { scroll-margin-top: var(--space-32); }
+
+  .title-block { display: flex; flex-direction: column; gap: var(--space-16); }
+  .eyebrow, .status { color: var(--color-text-tertiary); }
+  .title { margin: 0; text-wrap: balance; }
+  .subtitle { color: var(--color-text-secondary); }
+  .tags { display: flex; flex-wrap: wrap; gap: var(--space-8); }
+
+  .summary-card {
+    display: flex; flex-direction: column; gap: var(--gap-sm);
+    padding: var(--inset-lg);
+    background: var(--summary-card-bg);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--summary-card-radius);
+  }
+  .summary-card__eyebrow { color: var(--color-text-accent); }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: var(--gap-lg);
+    margin: 0;
+    padding-block: var(--space-24);
+    border-block: 1px solid var(--color-border-default);
+  }
+  .meta-item { display: flex; flex-direction: column; gap: 6px; }
+  .meta-item dt { color: var(--color-text-tertiary); }
+  .meta-item dd { margin: 0; color: var(--color-text-primary); }
+
+  .section { display: flex; flex-direction: column; gap: var(--space-32); padding-top: var(--space-64); }
+  .section > h2 { margin-bottom: calc(var(--gap-md) - var(--space-32)); }
+  .section > h3 + p { margin-top: calc(var(--space-32) * -1 + var(--space-16)); }
+  .steps { margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-32); }
+  .principles { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+
+  .hypothesis { padding-left: var(--space-24); color: var(--color-text-accent); font-weight: 700; }
+  .hypothesis span { font-weight: 500; }
+
+  .quote { display: flex; gap: 20px; margin: 0; flex-direction: column; padding-left: 22px; border-left: 2px solid var(--color-accent-default); }
+  .quote blockquote { margin: 0; color: var(--color-text-primary); }
+  .quote figcaption { color: var(--color-text-tertiary); margin-top: -8px; }
+  .quote--placeholder { border-left-style: dashed; }
+  .quote--placeholder blockquote { color: var(--color-text-tertiary); }
+
+  .evidence { display: flex; flex-direction: column; gap: var(--gap-lg); margin: 0; }
+  .evidence > figcaption { color: var(--color-text-tertiary); }
+
+  .next { display: flex; flex-direction: column; gap: 12px; padding-top: var(--space-64); }
+  .next__label { color: var(--color-text-tertiary); }
+  .next__list { margin: 0; padding: 0; border-top: 1px solid var(--project-row-divider); }
+
+  img { max-width: 100%; height: auto; display: block; }
+  .reading :global(.figure img) { width: 100%; height: auto; }
+  .uses { margin: 0; padding-left: 1.2em; color: var(--color-text-secondary); display: flex; flex-direction: column; gap: 8px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--gap-lg); margin: 0; padding-block: var(--space-24); border-block: 1px solid var(--color-border-default); }
+  .stat { display: flex; flex-direction: column; gap: 6px; }
+  .stat dt { color: var(--color-text-primary); }
+  .stat dd { margin: 0; color: var(--color-text-tertiary); }
+</style>
