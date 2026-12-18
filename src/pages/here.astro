@@ -5,8 +5,8 @@
 //  - streaming is an interview finding, not a prototype "flip"; tuning is the one flip
 //  - the API naming rule: "I pushed for", it didn't take at HERE
 //  - impact numbers from Vaughn's presentation, as of about 2022, cleared by an ex-engineer as public; no uptime figure
-// Images: Vaughn's originals from the old Webflow page (aldredge.io/here), resized to 1600 wide.
-// The device shadow is baked into these PNGs, so no .shadow class.
+// Images: Vaughn's PNGs from his local img/HERE folder, cropped to the opaque edge (baked shadow removed),
+// then the CSS device shadow (.shadow) is applied. Vision deck: Figma export (portfolio-PLUNK_01, 228:4874).
 import SiteLayout from '../layouts/SiteLayout.astro';
 import Tag from '../components/Tag.astro';
 import ProjectRow from '../components/ProjectRow.astro';
@@ -42,7 +42,7 @@ const next = projects[0];
   description="I helped turn a slide deck into HERE’s Open Location Platform and designed its data pipelines product. Instead of waiting for a six-month study, I put clickable prototypes in front of engineers, and we had a beta running before the study reported."
   current="Work"
 >
-  <div class="hero"><img src="/here/hero.webp" alt="The HERE pipelines list in a browser window, with batch and stream pipelines in ready, scheduled, paused and running states" width="1600" height="1347" decoding="async" class="hero__img" /></div>
+  <div class="hero"><img src="/here/hero.webp" alt="The HERE pipelines list in a browser window, with batch and stream pipelines in ready, scheduled, paused and running states" width="2200" height="1650" decoding="async" class="shadow hero__img" /></div>
 
   <div class="layout">
     <aside class="aside"><SideNav items={sections} /></aside>
@@ -88,15 +88,15 @@ const next = projects[0];
 
         <h3 class="type-h3">The biggest flip: tuning</h3>
         <p>Engineers insisted on keeping every tuning knob, because they often had to adjust clusters on the fly, sometimes daily, occasionally even hourly. Then they saw the system could adjust for load, errors and compute cost by itself. Suddenly the person who watched the clusters all day could do other work. We designed automatic tuning with manual control still in reach.</p>
-        <Figure caption="Pipeline details in V2: versions, logging levels and run history." placeholder={false}><img src="/here/v2-detail.webp" alt="A HERE pipeline detail page with version metadata, logging level and run history" width="1600" height="1520" decoding="async" /></Figure>
-        <Figure caption="Cluster configuration in V2, for Spark batch jobs and Flink streams. Preset sizes by default, with the knobs still there for engineers who want them." placeholder={false}><img src="/here/cluster-config.webp" alt="Two cluster configuration panels, one for Spark driver and executors, one for Flink job manager and task managers" width="1600" height="734" decoding="async" /></Figure>
+        <Figure caption="Pipeline details in V2: versions, logging levels and run history." placeholder={false}><img src="/here/v2-detail.webp" alt="A HERE pipeline detail page with version metadata, logging level and run history" width="1600" height="1469" decoding="async"class="shadow" /></Figure>
+        <Figure caption="Cluster configuration in V2, for Spark batch jobs and Flink streams. Preset sizes by default, with the knobs still there for engineers who want them." placeholder={false}><img src="/here/cluster-config.webp" alt="Two cluster configuration panels, one for Spark driver and executors, one for Flink job manager and task managers" width="1600" height="641" decoding="async"class="shadow cards" /></Figure>
       </section>
 
       <section id="naming" data-spy="naming" class="section">
         <h2 class="type-h2">Name things before you build screens</h2>
         <p>The prototypes surfaced a quieter problem. The API’s names came years before any UI existed, and on a button they made no sense. They couldn’t be renamed, so I found interface words that stayed as close as possible.</p>
         <p>I pushed for a rule that no new API gets named without design in the room. It didn’t take at HERE, but I’ve carried it to every team since. At kickoff I tell engineers this story and ask to be part of the API and CLI conversation. They’re usually glad to have a designer who cares about decisions that reach past the screen.</p>
-        <Figure caption="A pipeline’s details in V1. Labels had to stay close to the names engineers already knew from the API." placeholder={false}><img src="/here/v1-detail.webp" alt="A HERE pipeline detail page from the first release" width="1600" height="1203" decoding="async" /></Figure>
+        <Figure caption="A pipeline’s details in V1. Labels had to stay close to the names engineers already knew from the API." placeholder={false}><img src="/here/v1-detail.webp" alt="A HERE pipeline detail page from the first release" width="1600" height="1109" decoding="async"class="shadow" /></Figure>
       </section>
 
       <section id="outcome" data-spy="outcome" class="section">
@@ -244,7 +244,7 @@ const next = projects[0];
   .stat dd { margin: 0; color: var(--color-text-tertiary); }
   /* Shadow/Device as a drop-shadow filter, same six layers as --shadow-device (see plunk-trust.astro).
      The deck is a transparent grid of slides, so each slide gets its own shadow. */
-  .reading :global(img.shadow) {
+  .reading :global(img.shadow), .hero :global(img.shadow) {
     --s: var(--shadow-scale, .5);
     filter:
       drop-shadow(0 calc(2.77px * var(--s)) calc(2.21px * var(--s) / 2) rgb(0 0 0 / 0.03))
@@ -254,5 +254,12 @@ const next = projects[0];
       drop-shadow(0 calc(41.78px * var(--s)) calc(33.42px * var(--s) / 2) rgb(0 0 0 / 0.07))
       drop-shadow(0 calc(100px * var(--s)) calc(80px * var(--s) / 2) rgb(0 0 0 / 0.09));
   }
+  .hero__img.shadow { --shadow-scale: .8; }
   .reading :global(img.deck) { --shadow-scale: .2; }
+  .reading :global(img.cards) { --shadow-scale: .3; }
+  @media (max-width: 640px) {
+    .hero__img.shadow { --shadow-scale: .3; }
+    .reading :global(img.shadow) { --shadow-scale: .25; }
+    .reading :global(img.deck), .reading :global(img.cards) { --shadow-scale: .12; }
+  }
 </style>
