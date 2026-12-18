@@ -84,7 +84,7 @@ const next = projects[0];
           <li>letting their product manager pull the weekly reports without asking them</li>
           <li>showing non-technical colleagues what their job actually is (“Can I borrow this?”)</li>
         </ul>
-        <p>The interviews also showed that almost every team was already experimenting with streaming on Spark or Flink, even though few had it in production. So the platform supported both batch and streaming, with streaming on Flink. Engineers nodded at that in the sessions: a supported product might help them make the case to their bosses.</p>
+        <p>The interviews also showed that almost every team was already experimenting with streaming, even though few had it in production. So the platform supported both: batch jobs on Spark and streams on Flink. Engineers nodded at that in the sessions: a supported product might help them make the case to their bosses.</p>
 
         <h3 class="type-h3">The biggest flip: tuning</h3>
         <p>Engineers insisted on keeping every tuning knob, because they often had to adjust clusters on the fly, sometimes daily, occasionally even hourly. Then they saw the system could adjust for load, errors and compute cost by itself. Suddenly the person who watched the clusters all day could do other work. We designed automatic tuning with manual control still in reach.</p>
