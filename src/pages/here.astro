@@ -67,7 +67,7 @@ const next = projects[0];
         <h2 class="type-h2">The problem</h2>
         <p>HERE was built from about 17 acquired companies. Customers used many of its location services, but one at a time. And to turn location data into production pipelines, they had to leave HERE and build somewhere else.</p>
         <p>In late 2016 our head of product asked me to show what a single platform could look like: “something like AWS, but for location.” Those slides became the pitch for the Open Location Platform. More than 400 engineers went on to build it.</p>
-        <Figure caption="The vision deck from late 2016, with early mockups of the portal, data sources, data flows and models." placeholder={false}><img src="/here/vision-deck.webp" alt="A grid of fourteen pitch slides for the HERE Analytics Suite, including guiding principles and early screen mockups" width="1600" height="2665" decoding="async" /></Figure>
+        <Figure caption="The vision deck from late 2016, with early mockups of the portal, data sources, data flows and models." placeholder={false}><img src="/here/vision-deck.webp" alt="Twelve pitch slides for the HERE Analytics Suite, from the case for big data to early mockups of the portal, data sources, data flows and models" width="2400" height="1874" class="shadow deck" decoding="async" /></Figure>
       </section>
 
       <section id="bet" data-spy="bet" class="section">
@@ -242,4 +242,17 @@ const next = projects[0];
   .stat { display: flex; flex-direction: column; gap: 6px; }
   .stat dt { color: var(--color-text-primary); }
   .stat dd { margin: 0; color: var(--color-text-tertiary); }
+  /* Shadow/Device as a drop-shadow filter, same six layers as --shadow-device (see plunk-trust.astro).
+     The deck is a transparent grid of slides, so each slide gets its own shadow. */
+  .reading :global(img.shadow) {
+    --s: var(--shadow-scale, .5);
+    filter:
+      drop-shadow(0 calc(2.77px * var(--s)) calc(2.21px * var(--s) / 2) rgb(0 0 0 / 0.03))
+      drop-shadow(0 calc(6.65px * var(--s)) calc(5.32px * var(--s) / 2) rgb(0 0 0 / 0.04))
+      drop-shadow(0 calc(12.52px * var(--s)) calc(10.02px * var(--s) / 2) rgb(0 0 0 / 0.04))
+      drop-shadow(0 calc(22.34px * var(--s)) calc(17.87px * var(--s) / 2) rgb(0 0 0 / 0.05))
+      drop-shadow(0 calc(41.78px * var(--s)) calc(33.42px * var(--s) / 2) rgb(0 0 0 / 0.07))
+      drop-shadow(0 calc(100px * var(--s)) calc(80px * var(--s) / 2) rgb(0 0 0 / 0.09));
+  }
+  .reading :global(img.deck) { --shadow-scale: .2; }
 </style>
