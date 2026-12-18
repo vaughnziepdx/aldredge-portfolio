@@ -42,7 +42,7 @@ const next = projects[0];
   description="I helped turn a slide deck into HERE’s Open Location Platform and designed its data pipelines product. Instead of waiting for a six-month study, I put clickable prototypes in front of engineers, and we had a beta running before the study reported."
   current="Work"
 >
-  <div class="hero"><img src="/here/hero.webp" alt="The HERE pipelines list in a browser window, with batch and stream pipelines in ready, scheduled, paused and running states" width="2200" height="1650" decoding="async" class="shadow hero__img" /></div>
+  <div class="hero"><img src="/here/hero.webp" alt="The HERE pipelines list in a browser window, with batch and stream pipelines in ready, scheduled, paused and running states" width="1600" height="1200" decoding="async" class="shadow hero__img" /></div>
 
   <div class="layout">
     <aside class="aside"><SideNav items={sections} /></aside>
@@ -154,7 +154,8 @@ const next = projects[0];
 
 <style>
   .hero { max-width: calc(var(--layout-wide-width) + 2 * var(--layout-gutter)); margin-inline: auto; padding: var(--space-48) var(--layout-gutter) 0; }
-  .hero__img { display: block; width: min(100%, 1100px); height: auto; margin-inline: auto; }
+  /* Deliberately column width (Vaughn, 18 Dec): a secondary case study, so the hero stays quiet. */
+  .hero__img { display: block; width: min(100%, var(--reading-width)); height: auto; margin-inline: auto; }
   @media (min-width: 768px) { .hero { padding-top: var(--space-128); } }
 
   .layout { padding-inline: var(--layout-gutter); }
@@ -254,7 +255,7 @@ const next = projects[0];
       drop-shadow(0 calc(41.78px * var(--s)) calc(33.42px * var(--s) / 2) rgb(0 0 0 / 0.07))
       drop-shadow(0 calc(100px * var(--s)) calc(80px * var(--s) / 2) rgb(0 0 0 / 0.09));
   }
-  .hero__img.shadow { --shadow-scale: .8; }
+  .hero__img.shadow { --shadow-scale: .5; }
   .reading :global(img.deck) { --shadow-scale: .2; }
   .reading :global(img.cards) { --shadow-scale: .3; }
   @media (max-width: 640px) {
