@@ -1,6 +1,6 @@
 ---
 // Cheebo case study, from Figma Templates › "Case study · Cheebo · 1440 · v1" (76:549).
-// Copy: case-studies/cheebo-case-study-draft.md (11 Dec 2026). Editor notes, the research map
+// Copy: case-studies/cheebo-case-study-draft.md (synced 18 Dec 2026). Editor notes, the research map
 // and the questions are left off the page. Never publish: tester codes, proxy URL, prices,
 // cost-per-log figures, Apple account details, Vaughn's food log (pho breakfast is the one approved meal).
 import SiteLayout from '../layouts/SiteLayout.astro';
@@ -92,16 +92,12 @@ const next = { ...projects[1], summary: 'The same question at a startup: what ma
         <h2 class="type-h2">Process</h2>
         <p>The hard design problem wasn’t the chat. It was making an AI estimate honest enough that a skeptic would keep using it. I settled the big questions with small experiments before building, and changed course when the evidence said to.</p>
 
-        <h3 class="type-h3">Principles first</h3>
-        <p>Before designing screens, I wrote six principles. They settled arguments later, so each one points to a decision below.</p>
-        <ul class="principles">
-          <li><strong>Honesty is structural, not copy.</strong> Every estimate is a range; privacy is proven by architecture, not by a “we never store” line (1, 6).</li>
-          <li><strong>Demoting is not hiding.</strong> Calories stay visible by default; hiding them is the user’s choice (5).</li>
-          <li><strong>Color carries meaning.</strong> One orange, only for real progress, never at rest; no caution colors for “not enough” (5).</li>
-          <li><strong>Floors over ceilings.</strong> Reward hitting protein and fiber instead of penalizing overages (5).</li>
-          <li><strong>Simplicity is a winnable claim.</strong> Log a meal in one sentence, with no follow-up form (1).</li>
-          <li><strong>Motion matches voice.</strong> No fake processing delays or count-up animations.</li>
-        </ul>
+        <h3 class="type-h3">What I built it on</h3>
+        <p>Cheebo rests on one value: kindness. Honesty and privacy follow from it. One line settled most of the arguments along the way: kindness without honesty is just flattery, and honesty without kindness is shame.</p>
+        <p>Kindness meant designing for the people these apps can hurt: people recovering from an eating disorder, people recovering from surgery or injury, and people who’d rather not explain their choices to anyone. I’ve been some of those people, as a former athlete who has recovered from injuries and surgeries and struggled with weight after I stepped away from athletics.</p>
+        <p><strong>Kind.</strong> Cheebo never calls food good or bad, and the app checks its own replies for those words. Missed days aren’t marked. Nothing tells you to eat more or less. Weight isn’t tracked, and you can hide calories completely if you’d rather not see them.</p>
+        <p><strong>Honest, because that’s kind.</strong> Every number is a range, because the real answer is a range. When Cheebo asks a question, it’s about how much you had, and it never asks more than three questions a day. The app does the math on the phone, not the AI, and not in the cloud.</p>
+        <p><strong>Private, because that’s kind too.</strong> Most trackers make you create an account, which keeps your food log, weight and health details on the company’s servers. Cheebo has no account. Your food log stays on your phone. You can easily export or delete everything.</p>
         <Figure caption="The tagline: “Tell it what you ate. It keeps honest books.”" height={240} />
 
         <h3 class="type-h3">1. Show a range, not a fake number</h3>
@@ -123,7 +119,7 @@ const next = { ...projects[1], summary: 'The same question at a startup: what ma
           ><b>Worse, so I didn’t build it.</b> For vague-amount meals, what the food was made up only about 5% of the range. The rest was portion.</RangeBars>
           <figcaption class="type-small">Lab results, not tester data. A small test set, and some reference values came from USDA itself, so read it as direction.</figcaption>
         </figure>
-        <p>The same habit settled the model choice. A smaller model was 19 times cheaper but failed my quality bar, so I kept the stronger one.</p>
+        <p>The same habit settled the model choice. A less expensive model was 19 times cheaper but failed my quality bar, so I kept the stronger one.</p>
 
         <h3 class="type-h3">4. Make ranges honest, not padded</h3>
         <p>Early ranges were too wide to be useful, because adding every low and every high assumes everything went wrong at once. Combining them statistically took one test meal, a bowl of pho, from 905–2,345 calories to 1,078–2,002. Testers still find ranges wide, and that’s the tension I’m working on now (see Reflection).</p>
@@ -138,12 +134,12 @@ const next = { ...projects[1], summary: 'The same question at a startup: what ma
         </figure>
 
         <h3 class="type-h3">5. Design calm in, not out</h3>
-        <p>The research said tracking burns people out. So there is one orange, and it only marks progress. Empty days aren’t marked as missed. Nothing tells you to eat more. If you only care about protein, you can hide calories entirely.</p>
-        <p>The biggest call was leaving weight tracking out. Most trackers revolve around the scale, and users even praise apps that adjust targets as their weight changes. I chose not to build that. Cheebo asks for your weight once, to calculate your targets, and never again, because the product is about hitting your macros, not watching a number on a scale. I set a high bar for adding it: about 19 of every 20 people saying they’d quit without it. Barcode scanning stayed out for a similar reason: it belongs to the database apps Cheebo is an alternative to, not to a friend you tell what you ate.</p>
+        <p>The research said tracking burns people out. So there is one orange, and it only marks progress. No green for good, or red for bad. Empty days aren’t marked as missed. Nothing tells you to eat more or less. If you only care about protein, you can hide calories entirely.</p>
+        <p>The biggest call was leaving weight tracking out. It came from a conversation about who uses food trackers: many people are recovering from an eating disorder, and an app built around the scale can pull them back in. Most trackers revolve around the scale, and users even praise apps that adjust targets as their weight changes. I chose very intentionally <em>not</em> to build that. Cheebo asks for your weight once, to calculate your targets, and never again, because the product is about hitting your macros, not watching a number on a scale. I set a high bar for adding it: about 19 of every 20 people saying they’d quit without it. Barcode scanning stayed out for a similar reason: it belongs to the database apps Cheebo is an alternative to, not to a friend you tell what you ate.</p>
         <p>Targets got the same scrutiny. When a nutritionist reviewing the app said my protein targets looked like competitive-lifting numbers, I reset them to published guidance the same day.</p>
 
         <h3 class="type-h3">6. Make privacy the product, not the policy page</h3>
-        <p>No account. Your log lives on your phone. In the App Store version you bring your own AI key, so your meals go from your phone to your AI provider and never through me. You can export or delete everything from settings.</p>
+        <p>Most food trackers require an account, which means your food log, weight and health details are stored on the company’s servers. Cheebo has no account. Your log lives on your phone, so there’s nothing about you on my servers to leak, sell or lose. In the App Store version you bring your own AI key, so your meals go from your phone to your AI provider and never through me. You can export or delete everything from settings.</p>
         <p>That design hit a wall: my testers, mostly not technical, couldn’t get through setting up an AI key. So I built tester access and a tap-to-connect link. Testers’ meals pass through a small relay on my key, which keeps none of what they log.</p>
 
         <h3 class="type-h3">7. Direct the build like a design team</h3>
@@ -239,8 +235,8 @@ const next = { ...projects[1], summary: 'The same question at a startup: what ma
 
   /* Prose defaults inside the reading column */
   .reading :global(p) { margin: 0; }
-  .section > p, .principles { color: var(--color-text-secondary); }
-  .section strong, .principles strong { font-weight: 500; color: var(--color-text-primary); }
+  .section > p { color: var(--color-text-secondary); }
+  .section strong { font-weight: 500; color: var(--color-text-primary); }
   h2, h3 { margin: 0; }
   section[id], header[id] { scroll-margin-top: var(--space-32); }
 
@@ -275,7 +271,6 @@ const next = { ...projects[1], summary: 'The same question at a startup: what ma
   .section > h2 { margin-bottom: calc(var(--gap-md) - var(--space-32)); }
   .section > h3 + p { margin-top: calc(var(--space-32) * -1 + var(--space-16)); }
   .steps { margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-32); }
-  .principles { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
 
   .hypothesis { padding-left: var(--space-24); color: var(--color-text-accent); font-weight: 700; }
   .hypothesis span { font-weight: 500; }
